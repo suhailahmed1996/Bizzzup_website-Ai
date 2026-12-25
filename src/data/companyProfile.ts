@@ -13,6 +13,7 @@ export interface ProfileDeck {
   meta: string;
   href: string;
   downloadName: string;
+  slidesUrl?: string;
   primary?: boolean;
 }
 
@@ -98,23 +99,29 @@ export const PROFILE_SLIDES: readonly ProfileSlide[] = [
   },
 ];
 
+export const COMPANY_PROFILE_SLIDES_URL =
+  "https://docs.google.com/presentation/d/1B42jgcSlaOEQZuENbb2lCm-L9OtezYls6tPbLUbELr4/edit";
+
 export const PROFILE_DECKS: readonly ProfileDeck[] = [
   {
-    id: "engineering-profile",
-    title: "AI Engineering Company Profile",
-    subtitle: "Capabilities, production AI work, testimonials, and fixed-scope pricing",
-    meta: "PDF · 9 slides · 814 KB",
-    href: "/profile/bizzzup-company-profile-2027.pdf",
-    downloadName: "Bizzzup-AI-Labs-Company-Profile-2027.pdf",
+    id: "bizzzup-company-profile",
+    title: "Bizzzup Labs — Official Company Profile",
+    subtitle:
+      "Full studio profile covering AI growth systems, 4 industries, D2C commerce, case studies, client roster, and engagement entry points",
+    meta: "PDF · 20 slides · 2.6 MB",
+    href: "/profile/bizzzup-labs-company-profile-2027.pdf",
+    downloadName: "Bizzzup-Labs-Company-Profile-2027.pdf",
+    slidesUrl: COMPANY_PROFILE_SLIDES_URL,
     primary: true,
   },
   {
-    id: "labs-growth-deck",
-    title: "Bizzzup Labs — Growth & Commerce Deck",
-    subtitle: "D2C AI commerce architecture, 4-industry overview, case studies, and entry sprints",
-    meta: "PDF · 20 slides · 2.6 MB",
-    href: "/profile/bizzzup-labs-growth-deck.pdf",
-    downloadName: "Bizzzup-Labs-Growth-and-Commerce-Deck.pdf",
+    id: "engineering-profile",
+    title: "AI Engineering Studio Overview",
+    subtitle:
+      "Compact 9-slide overview of capabilities, production AI work, client testimonials, and fixed-scope MVP pricing",
+    meta: "PDF · 9 slides · 814 KB",
+    href: "/profile/bizzzup-company-profile-2027.pdf",
+    downloadName: "Bizzzup-AI-Engineering-Overview-2027.pdf",
     primary: false,
   },
 ];

@@ -13,13 +13,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${SITE_URL}/profile/bizzzup-company-profile-2027.pdf`,
+      url: `${SITE_URL}/profile/bizzzup-labs-company-profile-2027.pdf`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/profile/bizzzup-labs-growth-deck.pdf`,
+      url: `${SITE_URL}/profile/bizzzup-company-profile-2027.pdf`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,

@@ -127,8 +127,8 @@ You can book a **45-min 1-on-1 discovery call** at [Calendly](${DISCOVERY_CALL_U
     answer: `**Bizzzup AI Labs** is a founder-led product design and AI engineering studio based in Chennai, India, delivering client work continuously since **2021** for **35+ brands** across **India, Singapore, Saudi Arabia, and Germany**.
 
 - **Core Focus:** Multi-agent AI workflows, voice AI assistants, RAG platforms, full-stack 45-day MVPs, custom POS/CRM operations software, product UX, and brand systems.
-- **Official Company Profile (9 slides):** [Download AI Engineering Profile PDF](/profile/bizzzup-company-profile-2027.pdf)
-- **Commercial Growth Deck (20 slides):** [Download Bizzzup Labs Growth Deck PDF](/profile/bizzzup-labs-growth-deck.pdf)
+- **Official Company Profile (20 slides):** [Download Bizzzup Labs Company Profile PDF](/profile/bizzzup-labs-company-profile-2027.pdf) · [Google Slides](https://docs.google.com/presentation/d/1B42jgcSlaOEQZuENbb2lCm-L9OtezYls6tPbLUbELr4/edit)
+- **AI Engineering Studio Overview (9 slides):** [Download Studio Overview PDF](/profile/bizzzup-company-profile-2027.pdf)
 - **Book a 1-on-1 Discovery Call:** [Schedule 45-min session](${DISCOVERY_CALL_URL})`,
   },
   {
@@ -585,8 +585,8 @@ export function buildFullSystemPrompt(): string {
 
 ## Verified Studio Facts
 ${factsText}
-- Official Company Profile PDF: /profile/bizzzup-company-profile-2027.pdf
-- Growth & Commerce Deck PDF: /profile/bizzzup-labs-growth-deck.pdf
+- Official Company Profile PDF (20 slides): /profile/bizzzup-labs-company-profile-2027.pdf (Google Slides: https://docs.google.com/presentation/d/1B42jgcSlaOEQZuENbb2lCm-L9OtezYls6tPbLUbELr4/edit)
+- AI Engineering Studio Overview PDF (9 slides): /profile/bizzzup-company-profile-2027.pdf
 - Direct 1-on-1 Discovery Call (45 min): ${DISCOVERY_CALL_URL}
 - Email: hello@bizzzup.com | Phone / WhatsApp: ${WHATSAPP_DISPLAY}
 

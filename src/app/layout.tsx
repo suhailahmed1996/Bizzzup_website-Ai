@@ -324,20 +324,21 @@ const jsonLd = {
     {
       "@type": "DigitalDocument",
       "@id": `${SITE_URL}/#company-profile-pdf`,
-      name: "Bizzzup AI Labs — AI Systems & Product Engineering Company Profile (2027)",
+      name: "Bizzzup Labs — Official Company Profile (2027)",
       description:
-        "9-slide official company profile detailing capabilities, 45-day delivery process, shipped production AI products, client testimonials, and fixed-scope pricing.",
-      url: `${SITE_URL}/profile/bizzzup-company-profile-2027.pdf`,
+        "20-slide official Bizzzup Labs company profile covering AI growth systems, 4 industries, D2C commerce, case studies, client roster, and engagement models.",
+      url: `${SITE_URL}/profile/bizzzup-labs-company-profile-2027.pdf`,
+      sameAs: "https://docs.google.com/presentation/d/1B42jgcSlaOEQZuENbb2lCm-L9OtezYls6tPbLUbELr4/edit",
       encodingFormat: "application/pdf",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
       "@type": "DigitalDocument",
-      "@id": `${SITE_URL}/#labs-growth-deck-pdf`,
-      name: "Bizzzup Labs — AI Commerce & Growth Systems Deck",
+      "@id": `${SITE_URL}/#engineering-overview-pdf`,
+      name: "Bizzzup AI Labs — AI Engineering Studio Overview (2027)",
       description:
-        "20-slide commercial deck covering D2C AI commerce architecture, 4 core industries, case studies, side-by-side build comparison, and entry sprints.",
-      url: `${SITE_URL}/profile/bizzzup-labs-growth-deck.pdf`,
+        "9-slide studio overview detailing capabilities, 45-day delivery process, shipped production AI products, client testimonials, and fixed-scope pricing.",
+      url: `${SITE_URL}/profile/bizzzup-company-profile-2027.pdf`,
       encodingFormat: "application/pdf",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },

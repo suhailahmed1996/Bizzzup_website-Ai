@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   let email = "";
   let phone = "";
   let company = "";
-  let deckId = "engineering-profile";
+  let deckId = "bizzzup-company-profile";
 
   try {
     const body = await req.json();
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     email = String(body.email || "").trim().slice(0, 160);
     phone = String(body.phone || "").trim().slice(0, 40);
     company = String(body.company || "").trim().slice(0, 140);
-    deckId = String(body.deckId || "engineering-profile").trim();
+    deckId = String(body.deckId || "bizzzup-company-profile").trim();
   } catch {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
   }
@@ -204,6 +204,7 @@ export async function POST(req: Request) {
       recipient: toEmail,
       downloadUrl: deck.href,
       downloadName: deck.downloadName,
+      slidesUrl: deck.slidesUrl || null,
       deckTitle: deck.title,
     },
     { status: 200 },

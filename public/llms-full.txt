@@ -2,8 +2,9 @@
 
 > Canonical URL: https://bizzzup.com
 > Summary Index: https://bizzzup.com/llms.txt
-> Company Profile PDF (9 slides): https://bizzzup.com/profile/bizzzup-company-profile-2027.pdf
-> Growth & Commerce Deck PDF (20 slides): https://bizzzup.com/profile/bizzzup-labs-growth-deck.pdf
+> Official Company Profile PDF (20 slides): https://bizzzup.com/profile/bizzzup-labs-company-profile-2027.pdf
+> Official Company Profile (Google Slides): https://docs.google.com/presentation/d/1B42jgcSlaOEQZuENbb2lCm-L9OtezYls6tPbLUbELr4/edit
+> AI Engineering Studio Overview PDF (9 slides): https://bizzzup.com/profile/bizzzup-company-profile-2027.pdf
 > Last Updated: 2027-01-01
 
 ## 1. Organization Overview

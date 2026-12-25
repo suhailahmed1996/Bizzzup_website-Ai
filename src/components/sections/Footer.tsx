@@ -107,7 +107,7 @@ export default function Footer() {
                     {"action" in item && item.action === "download-profile" ? (
                       <button
                         type="button"
-                        onClick={() => triggerProfileDownloadModal("engineering-profile")}
+                        onClick={() => triggerProfileDownloadModal("bizzzup-company-profile")}
                         className="text-[0.9rem] text-text-secondary transition-colors hover:text-text-primary text-left"
                       >
                         {item.label}

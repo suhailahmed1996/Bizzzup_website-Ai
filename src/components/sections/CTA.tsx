@@ -128,7 +128,7 @@ export default function CTA() {
 
             <button
               type="button"
-              onClick={() => triggerProfileDownloadModal("engineering-profile")}
+              onClick={() => triggerProfileDownloadModal("bizzzup-company-profile")}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-4 text-[0.92rem] font-medium text-text-primary whitespace-nowrap transition-colors hover:border-white/30 hover:bg-white/[0.08]"
             >
               <Download className="h-4 w-4 shrink-0" strokeWidth={1.9} />

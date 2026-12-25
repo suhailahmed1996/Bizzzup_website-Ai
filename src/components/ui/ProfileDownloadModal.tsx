@@ -9,7 +9,7 @@ import { DISCOVERY_CALL_URL } from "@/lib/links";
 
 export const OPEN_PROFILE_DOWNLOAD_EVENT = "bizzzup:open-profile-download";
 
-export function triggerProfileDownloadModal(deckId = "engineering-profile") {
+export function triggerProfileDownloadModal(deckId = "bizzzup-company-profile") {
   if (typeof window === "undefined") return;
   window.dispatchEvent(
     new CustomEvent(OPEN_PROFILE_DOWNLOAD_EVENT, { detail: { deckId } }),
@@ -40,6 +40,7 @@ export default function ProfileDownloadModal() {
     url: string;
     filename: string;
     title: string;
+    slidesUrl?: string | null;
   } | null>(null);
 
   const prefersReduced = useReducedMotion();
@@ -48,7 +49,7 @@ export default function ProfileDownloadModal() {
   useEffect(() => {
     const onOpen = (e: Event) => {
       const custom = e as CustomEvent<{ deckId?: string }>;
-      const targetId = custom.detail?.deckId || "engineering-profile";
+      const targetId = custom.detail?.deckId || "bizzzup-company-profile";
       const found = PROFILE_DECKS.find((d) => d.id === targetId) ?? PROFILE_DECKS[0];
       setDeck(found);
       setErrorMsg("");
@@ -115,6 +116,7 @@ export default function ProfileDownloadModal() {
         error?: string;
         downloadUrl?: string;
         downloadName?: string;
+        slidesUrl?: string | null;
         deckTitle?: string;
       };
 
@@ -126,6 +128,7 @@ export default function ProfileDownloadModal() {
         url: data.downloadUrl,
         filename: data.downloadName,
         title: data.deckTitle || deck.title,
+        slidesUrl: data.slidesUrl ?? deck.slidesUrl ?? null,
       });
       setStatus("success");
       triggerBrowserDownload(data.downloadUrl, data.downloadName);
@@ -243,6 +246,18 @@ export default function ProfileDownloadModal() {
                       <span>Open Full PDF in New Tab</span>
                       <ExternalLink className="h-4 w-4" strokeWidth={1.9} />
                     </a>
+
+                    {downloadMeta.slidesUrl && (
+                      <a
+                        href={downloadMeta.slidesUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/12 bg-white/[0.02] px-6 py-2.5 text-[0.86rem] font-medium text-text-secondary hover:border-white/25 hover:text-text-primary transition-colors"
+                      >
+                        <span>View in Google Slides</span>
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.9} />
+                      </a>
+                    )}
                   </div>
 
                   <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
