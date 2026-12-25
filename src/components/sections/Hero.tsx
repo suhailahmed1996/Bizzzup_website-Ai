@@ -112,7 +112,7 @@ export default function Hero() {
                 className="group inline-flex items-center gap-2 font-mono text-[0.76rem] text-text-secondary transition-colors hover:text-accent-1"
               >
                 <FileText className="h-3.5 w-3.5 shrink-0" strokeWidth={1.9} />
-                <span>View or download our 2027 Company Profile (PDF · 9 slides)</span>
+                <span>Download our 2027 Company Profile (PDF)</span>
                 <ArrowDown
                   className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"
                   strokeWidth={2}
