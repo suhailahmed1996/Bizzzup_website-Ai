@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
 import { EXPO_OUT } from "@/lib/animations";
 import { DISCOVERY_CALL_URL } from "@/lib/links";
 import type { BlogPost } from "@/data/blogData";
@@ -79,9 +80,7 @@ export default function BlogDetailModal({
                 aria-label="Close article"
                 className="absolute top-5 right-5 sm:top-6 sm:right-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-text-secondary transition-colors hover:border-white/25 hover:bg-white/[0.12] hover:text-text-primary"
               >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
+                <X className="h-4 w-4" strokeWidth={2} />
               </button>
 
               <div className="flex flex-wrap items-center gap-2.5 mb-4 pr-12 font-mono text-[0.72rem]">
@@ -139,17 +138,18 @@ export default function BlogDetailModal({
                   onClick={onClose}
                   className="font-mono text-[0.82rem] text-text-secondary hover:text-text-primary transition-colors inline-flex items-center gap-2"
                 >
-                  <span>&larr;</span> Back to Lab notes
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.9} />
+                  <span>Back to Lab notes</span>
                 </button>
 
                 <a
                   href={DISCOVERY_CALL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full tech-btn-primary px-5 py-2 text-[0.82rem] font-semibold text-white transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-full tech-btn-primary px-5 py-2 text-[0.82rem] font-semibold text-white transition-all"
                 >
                   <span>Discuss on a 1-on-1 Call</span>
-                  <span aria-hidden="true">&#8599;</span>
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
                 </a>
               </div>
             </div>

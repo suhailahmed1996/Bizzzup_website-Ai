@@ -29,7 +29,7 @@ export const PROFILE_SLIDES: readonly ProfileSlide[] = [
     label: "Cover",
     title: "AI Systems & Product Engineering",
     summary:
-      "Bizzzup AI Labs Company Profile (June 2026 · Chennai, India) — building AI agents, voice systems, and full-stack products that run real operations.",
+      "Bizzzup AI Labs Company Profile (2027 · Chennai, India) — building AI agents, voice systems, and full-stack products that run real operations.",
     src: "/profile/slides/slide-01.jpg",
   },
   {
@@ -104,8 +104,8 @@ export const PROFILE_DECKS: readonly ProfileDeck[] = [
     title: "AI Engineering Company Profile",
     subtitle: "Capabilities, production AI work, testimonials, and fixed-scope pricing",
     meta: "PDF · 9 slides · 814 KB",
-    href: "/profile/bizzzup-company-profile-2026.pdf",
-    downloadName: "Bizzzup-AI-Labs-Company-Profile-2026.pdf",
+    href: "/profile/bizzzup-company-profile-2027.pdf",
+    downloadName: "Bizzzup-AI-Labs-Company-Profile-2027.pdf",
     primary: true,
   },
   {

@@ -10,6 +10,14 @@ import {
   type KeyboardEvent,
 } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  MessageCircle,
+  Send,
+  X,
+} from "lucide-react";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { QUICK_REPLIES } from "@/data/chatContext";
 import { EXPO_OUT } from "@/lib/animations";
@@ -266,21 +274,7 @@ function SystemAvatar({ size = "md" }: { size?: "sm" | "md" }) {
 }
 
 function WhatsAppIcon({ size = 14 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-    </svg>
-  );
+  return <MessageCircle style={{ width: size, height: size }} strokeWidth={2} aria-hidden="true" />;
 }
 
 function BubbleIcon() {
@@ -299,21 +293,11 @@ function BubbleIcon() {
 }
 
 function CloseIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
+  return <X className="h-4 w-4" strokeWidth={2} aria-hidden="true" />;
 }
 
 function SendIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="12" y1="19" x2="12" y2="5" />
-      <polyline points="5 12 12 5 19 12" />
-    </svg>
-  );
+  return <Send className="h-4 w-4" strokeWidth={2} aria-hidden="true" />;
 }
 
 /* ═══════════════════════════════════════════════════
@@ -864,7 +848,8 @@ export default function ChatBot() {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 text-[11px] font-medium text-text-primary hover:border-white/30"
                               >
-                                Book 45-min Call &#8599;
+                                <span>Book 45-min Call</span>
+                                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
                               </a>
                             </div>
                           </div>
@@ -1006,7 +991,8 @@ export default function ChatBot() {
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-[13px] font-semibold text-[#04180c] transition-opacity hover:opacity-95"
                     >
                       <WhatsAppIcon size={15} />
-                      <span>Open WhatsApp &amp; Send to Suhail &#8599;</span>
+                      <span>Open WhatsApp &amp; Send to Suhail</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2.2} />
                     </a>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -1014,16 +1000,27 @@ export default function ChatBot() {
                         href={DISCOVERY_CALL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-[11px] text-accent-1 hover:underline"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-accent-1 hover:underline"
                       >
-                        Or book 45-min Call &#8599;
+                        <span>Or book 45-min Call</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
                       </a>
                       <button
                         type="button"
                         onClick={handleCopySummary}
-                        className="font-mono text-[11px] text-text-secondary hover:text-text-primary"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-text-secondary hover:text-text-primary"
                       >
-                        {copiedLead ? "Copied ✓" : "Copy details"}
+                        {copiedLead ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-accent-2" strokeWidth={2.2} />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" strokeWidth={2} />
+                            <span>Copy details</span>
+                          </>
+                        )}
                       </button>
                     </div>
                   </div>

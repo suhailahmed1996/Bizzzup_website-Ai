@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { DISCOVERY_CALL_URL } from "@/lib/links";
+import { MarketFlags } from "@/components/ui/CountryFlags";
 import { triggerProfileDownloadModal } from "@/components/ui/ProfileDownloadModal";
 
 const NAV_COLUMNS = [
@@ -137,10 +139,10 @@ export default function Footer() {
                 href={DISCOVERY_CALL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full tech-btn-primary px-6 py-2.5 text-[0.86rem] font-medium text-white transition-all"
+                className="group inline-flex items-center justify-center gap-2 rounded-full tech-btn-primary px-6 py-2.5 text-[0.86rem] font-medium text-white transition-all"
               >
                 <span>Book Discovery Call</span>
-                <span aria-hidden="true">&#8599;</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
               </a>
             </div>
           </div>
@@ -150,10 +152,10 @@ export default function Footer() {
       <div className="border-t border-white/8">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 pt-5 pb-24 md:pb-8 md:pr-44 lg:px-10 lg:pr-44 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
           <span className="font-mono text-[0.72rem] text-text-muted">
-            &copy; 2021 &ndash; 2026 Bizzzup AI Labs. All rights reserved.
+            &copy; 2021 &ndash; 2027 Bizzzup AI Labs. All rights reserved.
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[0.72rem] text-text-muted">
-            <span>Clients in India, Singapore and Saudi Arabia</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-mono text-[0.72rem] text-text-muted">
+            <MarketFlags compact />
             <span aria-hidden="true" className="hidden sm:inline text-white/20">·</span>
             <a href="/llms.txt" className="hover:text-accent-1 transition-colors">
               llms.txt

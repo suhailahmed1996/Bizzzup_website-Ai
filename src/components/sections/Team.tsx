@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { TEAM_MEMBERS } from "@/data/bizzzupData";
 import TiltedCard from "@/components/ui/TiltedCard";
 import { EXPO_OUT } from "@/lib/animations";
@@ -127,7 +128,7 @@ export default function Team() {
                       <circle cx="4" cy="4" r="2" />
                     </svg>
                     <span>LinkedIn</span>
-                    <span aria-hidden="true">&#8599;</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
                   </a>
                 )}
               </div>

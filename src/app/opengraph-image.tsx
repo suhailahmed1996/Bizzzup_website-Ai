@@ -97,7 +97,7 @@ export default function OgImage() {
                 flexDirection: "column",
               }}
             >
-              <span>Five years of shipping.</span>
+              <span>Six years of shipping.</span>
               <span style={{ color: "#2997ff" }}>Now in production AI.</span>
             </div>
             <p style={{ fontSize: 21, color: "#a1a1a6", margin: 0, lineHeight: 1.5 }}>

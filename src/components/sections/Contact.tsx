@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Calendar, Mail, MapPin, Phone } from "lucide-react";
 import { EXPO_OUT } from "@/lib/animations";
 import { DISCOVERY_CALL_URL } from "@/lib/links";
 
@@ -40,49 +41,28 @@ function RotatingContactWord() {
 const CONTACT_ITEMS = [
   {
     featured: true,
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <line x1="16" y1="2" x2="16" y2="6" />
-        <line x1="8" y1="2" x2="8" y2="6" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-      </svg>
-    ),
+    icon: <Calendar className="h-[18px] w-[18px]" strokeWidth={1.8} />,
     label: "1-on-1 Discovery Call · 45 Min",
-    value: "Schedule directly on Calendly ↗",
+    value: "Schedule directly on Calendly",
     href: DISCOVERY_CALL_URL,
   },
   {
     featured: false,
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-      </svg>
-    ),
+    icon: <Mail className="h-[18px] w-[18px]" strokeWidth={1.8} />,
     label: "Email",
     value: "hello@bizzzup.com",
     href: "mailto:hello@bizzzup.com",
   },
   {
     featured: false,
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-      </svg>
-    ),
+    icon: <Phone className="h-[18px] w-[18px]" strokeWidth={1.8} />,
     label: "Phone / WhatsApp",
     value: "+91 9003 020 030",
     href: "tel:+919003020030",
   },
   {
     featured: false,
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
-    ),
+    icon: <MapPin className="h-[18px] w-[18px]" strokeWidth={1.8} />,
     label: "Studio Office",
     value: OFFICE_ADDRESS,
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE_ADDRESS)}`,
@@ -199,8 +179,11 @@ export default function Contact() {
                       >
                         {item.label}
                       </span>
-                      <span className="text-[0.94rem] font-medium text-text-primary group-hover:text-accent-1 transition-colors break-words">
-                        {item.value}
+                      <span className="inline-flex items-center gap-1.5 text-[0.94rem] font-medium text-text-primary group-hover:text-accent-1 transition-colors break-words">
+                        <span>{item.value}</span>
+                        {item.featured && (
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-accent-1 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
+                        )}
                       </span>
                     </div>
                   </a>

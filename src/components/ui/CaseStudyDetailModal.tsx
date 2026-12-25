@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
 import { EXPO_OUT } from "@/lib/animations";
 import { DISCOVERY_CALL_URL } from "@/lib/links";
 import type { CaseStudy } from "@/data/bizzzupData";
@@ -74,9 +75,7 @@ export default function CaseStudyDetailModal({
                 aria-label="Close case study"
                 className="absolute top-5 right-5 sm:top-6 sm:right-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-text-secondary transition-colors hover:border-white/25 hover:bg-white/[0.12] hover:text-text-primary"
               >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
+                <X className="h-4 w-4" strokeWidth={2} />
               </button>
 
               <div className="flex flex-wrap items-center gap-2.5 mb-3 pr-12">
@@ -166,7 +165,8 @@ export default function CaseStudyDetailModal({
                   onClick={onClose}
                   className="font-mono text-[0.82rem] text-text-secondary hover:text-text-primary transition-colors inline-flex items-center gap-2"
                 >
-                  <span>&larr;</span> Back to case studies
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.9} />
+                  <span>Back to case studies</span>
                 </button>
                 <div className="flex items-center gap-3">
                   {study.url && (
@@ -174,19 +174,20 @@ export default function CaseStudyDetailModal({
                       href={study.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[0.8rem] font-medium text-text-primary hover:border-white/30 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-[0.8rem] font-medium text-text-primary hover:border-white/30 transition-colors"
                     >
-                      Visit Site
+                      <span>Visit Site</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
                     </a>
                   )}
                   <a
                     href={DISCOVERY_CALL_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full tech-btn-primary px-5 py-2 text-[0.82rem] font-semibold text-white transition-all"
+                    className="inline-flex items-center gap-1.5 rounded-full tech-btn-primary px-5 py-2 text-[0.82rem] font-semibold text-white transition-all"
                   >
                     <span>Book 1-on-1 Discovery Call</span>
-                    <span aria-hidden="true">&#8599;</span>
+                    <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
                   </a>
                 </div>
               </div>

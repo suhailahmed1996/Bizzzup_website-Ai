@@ -2,9 +2,9 @@
 
 > Canonical URL: https://bizzzup.com
 > Summary Index: https://bizzzup.com/llms.txt
-> Company Profile PDF (9 slides): https://bizzzup.com/profile/bizzzup-company-profile-2026.pdf
+> Company Profile PDF (9 slides): https://bizzzup.com/profile/bizzzup-company-profile-2027.pdf
 > Growth & Commerce Deck PDF (20 slides): https://bizzzup.com/profile/bizzzup-labs-growth-deck.pdf
-> Last Updated: 2026-12-25
+> Last Updated: 2027-01-01
 
 ## 1. Organization Overview
 
@@ -171,11 +171,11 @@ A: Schedule a 45-minute 1-on-1 discovery call at https://calendly.com/uxd-suhail
 
 ---
 
-## 9. From the Lab — Recent Engineering Notes (2026)
+## 9. From the Lab — Recent Engineering Notes (2027)
 
-1. **Designing Websites for LLM Search: SEO, AEO, GEO, and llms.txt in Practice** (Dec 18, 2026 · AEO & GEO)
-2. **Low-Latency Voice AI in Healthcare: Routing, Live Transcription, and Guardrails** (Nov 26, 2026 · Voice AI)
-3. **From Single Prompts to Multi-Agent Crews: Routing, Retries, and Failure Modes** (Oct 14, 2026 · Agentic AI)
-4. **Building Lean Agent Platforms with Google ADK + Model Context Protocol (MCP)** (Aug 22, 2026 · MCP & Tooling)
-5. **Department-Aware RAG: Scoped Retrieval, Inline Citations, and Access Boundaries** (Jun 19, 2026 · Enterprise RAG)
-6. **AI-Native D2C Operations: Connecting Discovery, Design, and Multi-Branch Fulfilment** (Apr 10, 2026 · AI Commerce)
+1. **Designing Websites for LLM Search: SEO, AEO, GEO, and llms.txt in Practice** (Mar 18, 2027 · AEO & GEO)
+2. **Low-Latency Voice AI in Healthcare: Routing, Live Transcription, and Guardrails** (Feb 26, 2027 · Voice AI)
+3. **From Single Prompts to Multi-Agent Crews: Routing, Retries, and Failure Modes** (Feb 10, 2027 · Agentic AI)
+4. **Building Lean Agent Platforms with Google ADK + Model Context Protocol (MCP)** (Jan 24, 2027 · MCP & Tooling)
+5. **Department-Aware RAG: Scoped Retrieval, Inline Citations, and Access Boundaries** (Jan 12, 2027 · Enterprise RAG)
+6. **AI-Native D2C Operations: Connecting Discovery, Design, and Multi-Branch Fulfilment** (Jan 04, 2027 · AI Commerce)

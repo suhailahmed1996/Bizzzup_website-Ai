@@ -28,7 +28,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "Designing Websites for LLM Search: SEO, AEO, GEO, and llms.txt in Practice",
     description:
       "How to structure company websites so search engines and AI assistants like Claude, ChatGPT, Gemini, and Perplexity extract accurate facts without hype.",
-    date: "Dec 18, 2026",
+    date: "Mar 18, 2027",
     author: "Bizzzup AI Labs",
     readTime: "5 min read",
     featured: true,
@@ -59,7 +59,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "Low-Latency Voice AI in Healthcare: Routing, Live Transcription, and Guardrails",
     description:
       "Architectural lessons from building real-time clinical voice workflows with VAPI, Deepgram, CrewAI, and calendar synchronization.",
-    date: "Nov 26, 2026",
+    date: "Feb 26, 2027",
     author: "Bizzzup AI Labs",
     readTime: "6 min read",
     projectSlug: "doctor-ai",
@@ -90,7 +90,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "From Single Prompts to Multi-Agent Crews: Routing, Retries, and Failure Modes",
     description:
       "Why production agent systems rely on bounded tool contracts, policy routers, and durable retries rather than unconstrained autonomous loops.",
-    date: "Oct 14, 2026",
+    date: "Feb 10, 2027",
     author: "Bizzzup AI Labs",
     readTime: "6 min read",
     projectSlug: "lawyer-ai",
@@ -121,7 +121,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "Building Lean Agent Platforms with Google ADK + Model Context Protocol (MCP)",
     description:
       "How standardizing tool boundaries via MCP lets Google ADK agents read and update live operational workspaces without brittle integration glue.",
-    date: "Aug 22, 2026",
+    date: "Jan 24, 2027",
     author: "Bizzzup AI Labs",
     readTime: "5 min read",
     projectSlug: "intelligent-agent-platform",
@@ -152,7 +152,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "Department-Aware RAG: Scoped Retrieval, Inline Citations, and Access Boundaries",
     description:
       "Architecting retrieval-augmented generation that serves legal, engineering, finance, and operations teams safely from a shared platform.",
-    date: "Jun 19, 2026",
+    date: "Jan 12, 2027",
     author: "Bizzzup AI Labs",
     readTime: "5 min read",
     projectSlug: "enterprise-rag-platform",
@@ -183,7 +183,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "AI-Native D2C Operations: Connecting Discovery, Design, and Multi-Branch Fulfilment",
     description:
       "Moving past generic storefront chatbots toward revenue systems combining conversational design, inventory sync, and WhatsApp retention.",
-    date: "Apr 10, 2026",
+    date: "Jan 04, 2027",
     author: "Bizzzup AI Labs",
     readTime: "5 min read",
     projectSlug: "designt",

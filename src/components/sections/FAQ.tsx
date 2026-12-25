@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/faqData";
 
 export default function FAQ() {
@@ -80,14 +81,7 @@ export default function FAQ() {
                     aria-hidden="true"
                     className="faq-chevron flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-text-secondary transition-transform duration-200 group-hover:border-accent-1/40 group-hover:text-text-primary"
                   >
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                      <path
-                        d="M7 2.5v9M2.5 7h9"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                    <Plus className="h-4 w-4" strokeWidth={1.9} />
                   </span>
                 </summary>
 

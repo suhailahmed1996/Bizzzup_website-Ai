@@ -324,10 +324,10 @@ const jsonLd = {
     {
       "@type": "DigitalDocument",
       "@id": `${SITE_URL}/#company-profile-pdf`,
-      name: "Bizzzup AI Labs — AI Systems & Product Engineering Company Profile (2026)",
+      name: "Bizzzup AI Labs — AI Systems & Product Engineering Company Profile (2027)",
       description:
         "9-slide official company profile detailing capabilities, 45-day delivery process, shipped production AI products, client testimonials, and fixed-scope pricing.",
-      url: `${SITE_URL}/profile/bizzzup-company-profile-2026.pdf`,
+      url: `${SITE_URL}/profile/bizzzup-company-profile-2027.pdf`,
       encodingFormat: "application/pdf",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },

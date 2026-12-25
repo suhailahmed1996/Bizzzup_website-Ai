@@ -8,6 +8,7 @@ import {
   type TouchEvent,
 } from "react";
 import { motion, type MotionValue, useTransform } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { EXPO_OUT } from "@/lib/animations";
 
 /* ------------------------------------------------------------------ */
@@ -921,7 +922,7 @@ export default function WorkflowCanvas({
               aria-label="Previous workflow stage"
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-text-secondary transition-colors hover:border-white/25 hover:text-text-primary"
             >
-              &larr;
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.9} />
             </button>
             <button
               type="button"
@@ -929,7 +930,7 @@ export default function WorkflowCanvas({
               aria-label="Next workflow stage"
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-text-secondary transition-colors hover:border-white/25 hover:text-text-primary"
             >
-              &rarr;
+              <ArrowRight className="h-4 w-4" strokeWidth={1.9} />
             </button>
           </div>
         </div>

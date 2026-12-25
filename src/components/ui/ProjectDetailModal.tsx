@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { ArrowLeft, ExternalLink, X } from "lucide-react";
 import { EXPO_OUT } from "@/lib/animations";
 import type { ProjectDetails } from "@/data/bizzzupData";
 
@@ -81,9 +82,7 @@ export default function ProjectDetailModal({
                 aria-label="Close project details"
                 className="absolute top-5 right-5 sm:top-6 sm:right-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-text-secondary transition-colors hover:border-white/25 hover:bg-white/[0.12] hover:text-text-primary"
               >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
+                <X className="h-4 w-4" strokeWidth={2} />
               </button>
 
               <div className="flex flex-wrap items-center gap-2.5 mb-3 pr-12">
@@ -224,21 +223,18 @@ export default function ProjectDetailModal({
                   onClick={onClose}
                   className="font-mono text-[0.82rem] text-text-secondary hover:text-text-primary transition-colors inline-flex items-center gap-2"
                 >
-                  <span>&larr;</span> Back to products
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.9} />
+                  <span>Back to products</span>
                 </button>
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-5 py-2.5 text-[0.82rem] font-semibold text-white transition-colors hover:bg-[#0077ed]"
+                    className="inline-flex items-center gap-2 rounded-full tech-btn-primary px-5 py-2.5 text-[0.82rem] font-semibold text-white transition-all"
                   >
-                    Open Live Deployment
-                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 2H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8" />
-                      <path d="M8 1h4v4" />
-                      <path d="M12 1L5.5 7.5" />
-                    </svg>
+                    <span>Open Live Deployment</span>
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
                   </a>
                 )}
               </div>

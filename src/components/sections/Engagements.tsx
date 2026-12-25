@@ -4,6 +4,7 @@ import { ENGAGEMENT_MODELS } from "@/data/bizzzupData";
 import { EXPO_OUT } from "@/lib/animations";
 import { DISCOVERY_CALL_URL } from "@/lib/links";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Check } from "lucide-react";
 
 const GUARANTEES = [
   "Fixed price agreed upfront. No hourly billing.",
@@ -102,22 +103,7 @@ export default function Engagements() {
                       key={feat}
                       className="flex items-start gap-2.5 text-[0.92rem] text-text-primary/90"
                     >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        className="mt-1 shrink-0 text-accent-2"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-accent-2" strokeWidth={2.2} />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -128,14 +114,14 @@ export default function Engagements() {
                 href={DISCOVERY_CALL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.9rem] font-medium transition-all ${
+                className={`group inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.9rem] font-medium transition-all ${
                   model.featured
                     ? "tech-btn-primary text-white"
                     : "border border-white/15 bg-white/[0.04] text-text-primary hover:border-white/30 hover:bg-white/[0.08]"
                 }`}
               >
                 <span>Book call for {model.name}</span>
-                <span aria-hidden="true">&#8599;</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
               </a>
             </motion.div>
           ))}

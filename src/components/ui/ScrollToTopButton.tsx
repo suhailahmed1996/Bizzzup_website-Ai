@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
 
 const SHOW_AFTER_PX = 360;
 
@@ -34,19 +35,7 @@ export default function ScrollToTopButton() {
           : "pointer-events-none translate-y-2 opacity-0"
       }`}
     >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
+      <ArrowUp className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
     </button>
   );
 }

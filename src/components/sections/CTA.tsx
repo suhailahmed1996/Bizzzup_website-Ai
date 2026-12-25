@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Calendar, Download } from "lucide-react";
 import { EXPO_OUT } from "@/lib/animations";
 import { DISCOVERY_CALL_URL } from "@/lib/links";
 import { triggerProfileDownloadModal } from "@/components/ui/ProfileDownloadModal";
@@ -117,29 +118,12 @@ export default function CTA() {
               rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2.5 rounded-full tech-btn-primary px-7 sm:px-8 py-4 text-[0.96rem] font-semibold text-white whitespace-nowrap transition-all duration-200 active:scale-[0.98]"
             >
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
+              <Calendar className="h-[17px] w-[17px] shrink-0" strokeWidth={2} />
               <span>Schedule 1-on-1 Discovery Call</span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
-              >
-                &#8599;
-              </span>
+              <ArrowUpRight
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={2}
+              />
             </a>
 
             <button
@@ -147,7 +131,8 @@ export default function CTA() {
               onClick={() => triggerProfileDownloadModal("engineering-profile")}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-4 text-[0.92rem] font-medium text-text-primary whitespace-nowrap transition-colors hover:border-white/30 hover:bg-white/[0.08]"
             >
-              Download Profile (PDF)
+              <Download className="h-4 w-4 shrink-0" strokeWidth={1.9} />
+              <span>Download Profile (PDF)</span>
             </button>
           </div>
 
@@ -159,9 +144,10 @@ export default function CTA() {
             <span aria-hidden="true" className="hidden sm:inline text-white/20">·</span>
             <a
               href="#contact"
-              className="text-text-secondary hover:text-accent-1 transition-colors underline underline-offset-4 decoration-white/20"
+              className="inline-flex items-center gap-1 text-text-secondary hover:text-accent-1 transition-colors underline underline-offset-4 decoration-white/20"
             >
-              Or send a written brief &darr;
+              <span>Or send a written brief</span>
+              <ArrowDown className="h-3.5 w-3.5" strokeWidth={2} />
             </a>
           </div>
         </div>

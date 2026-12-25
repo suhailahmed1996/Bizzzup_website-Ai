@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { EXPO_OUT } from "@/lib/animations";
 import { BLOG_POSTS, type BlogPost } from "@/data/blogData";
 import BlogDetailModal from "@/components/ui/BlogDetailModal";
@@ -56,7 +57,7 @@ export default function Blog() {
             </div>
 
             <p className="font-mono text-[0.74rem] text-text-muted shrink-0">
-              {visiblePosts.length} {visiblePosts.length === 1 ? "note" : "notes"} · Updated Dec 2026
+              {visiblePosts.length} {visiblePosts.length === 1 ? "note" : "notes"} · Updated 2027
             </p>
           </div>
 
@@ -141,14 +142,12 @@ export default function Blog() {
                 </div>
 
                 <div className="pt-4 border-t border-white/8 flex items-center justify-between font-mono text-[0.76rem]">
-                  <span className="text-accent-1 inline-flex items-center gap-2">
+                  <span className="text-accent-1 inline-flex items-center gap-1.5">
                     <span>Read note</span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-block transition-transform duration-200 group-hover:translate-x-1"
-                    >
-                      &rarr;
-                    </span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                      strokeWidth={2}
+                    />
                   </span>
                   <span className="text-text-muted">{post.readTime}</span>
                 </div>

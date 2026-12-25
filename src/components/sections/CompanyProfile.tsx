@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowLeft, ArrowRight, Download } from "lucide-react";
 import {
   PROFILE_SLIDES,
   PROFILE_DECKS,
@@ -10,6 +11,7 @@ import {
   BUILD_DECISION_COMPARISON,
   KICKOFF_GATES,
 } from "@/data/companyProfile";
+import { MarketFlags } from "@/components/ui/CountryFlags";
 import ProfileDownloadModal, {
   triggerProfileDownloadModal,
 } from "@/components/ui/ProfileDownloadModal";
@@ -80,12 +82,8 @@ export default function CompanyProfile() {
               onClick={() => triggerProfileDownloadModal(primaryDeck.id)}
               className="inline-flex items-center justify-center gap-2 rounded-full tech-btn-primary px-6 py-3 text-[0.88rem] font-medium text-white whitespace-nowrap transition-all active:scale-[0.98]"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Download Company Profile (PDF)</span>
+              <Download className="h-4 w-4 shrink-0" strokeWidth={2} />
+              <span>Download 2027 Company Profile (PDF)</span>
             </button>
           </div>
         </div>
@@ -103,7 +101,7 @@ export default function CompanyProfile() {
                   <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/75" />
                 </div>
                 <span className="ml-1.5 font-mono text-[0.68rem] tracking-[0.06em] text-text-secondary truncate">
-                  bizzzup-company-profile-2026.pdf
+                  bizzzup-company-profile-2027.pdf
                 </span>
               </div>
 
@@ -117,7 +115,7 @@ export default function CompanyProfile() {
                   aria-label="Previous profile slide"
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-text-secondary hover:border-white/30 hover:text-text-primary transition-colors"
                 >
-                  &larr;
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.9} />
                 </button>
                 <button
                   type="button"
@@ -125,7 +123,7 @@ export default function CompanyProfile() {
                   aria-label="Next profile slide"
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-text-secondary hover:border-white/30 hover:text-text-primary transition-colors"
                 >
-                  &rarr;
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.9} />
                 </button>
               </div>
             </div>
@@ -207,9 +205,10 @@ export default function CompanyProfile() {
               <button
                 type="button"
                 onClick={() => triggerProfileDownloadModal(primaryDeck.id)}
-                className="shrink-0 font-mono text-[0.74rem] text-accent-1 hover:underline whitespace-nowrap"
+                className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[0.74rem] text-accent-1 hover:underline whitespace-nowrap"
               >
-                Download PDF &darr;
+                <span>Download PDF</span>
+                <ArrowDown className="h-3.5 w-3.5" strokeWidth={2} />
               </button>
             </div>
           </div>
@@ -249,9 +248,10 @@ export default function CompanyProfile() {
                       <button
                         type="button"
                         onClick={() => triggerProfileDownloadModal(deck.id)}
-                        className="font-mono text-[0.72rem] text-accent-1 font-medium hover:underline"
+                        className="inline-flex items-center gap-1 font-mono text-[0.72rem] text-accent-1 font-medium hover:underline"
                       >
-                        Unlock &amp; Download PDF &darr;
+                        <span>Unlock &amp; Download PDF</span>
+                        <ArrowDown className="h-3.5 w-3.5" strokeWidth={2} />
                       </button>
                     </div>
                   </div>
@@ -274,7 +274,11 @@ export default function CompanyProfile() {
                       {fact.label}
                     </dt>
                     <dd className="text-[0.88rem] font-medium text-text-primary mt-0.5">
-                      {fact.value}
+                      {fact.label === "Markets Served" ? (
+                        <MarketFlags includeGermany compact />
+                      ) : (
+                        fact.value
+                      )}
                     </dd>
                   </div>
                 ))}

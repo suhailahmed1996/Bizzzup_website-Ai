@@ -2,11 +2,13 @@
 
 import Magnetic from "@/components/ui/Magnetic";
 import WorkflowCanvas from "@/components/ui/WorkflowCanvas";
+import { MarketFlags } from "@/components/ui/CountryFlags";
 import { STUDIO_METRICS } from "@/data/bizzzupData";
 import { useIdleReady } from "@/hooks/useIdleReady";
 import { EXPO_OUT } from "@/lib/animations";
 import { DISCOVERY_CALL_URL } from "@/lib/links";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowRight, ArrowUpRight, Calendar, FileText } from "lucide-react";
 import { useRef } from "react";
 
 export default function Hero() {
@@ -62,7 +64,7 @@ export default function Hero() {
               className="font-display font-bold leading-[1.03] tracking-[-0.038em] text-text-primary mb-5 sm:mb-6"
               style={{ fontSize: "clamp(2.35rem, 4.9vw, 4.45rem)" }}
             >
-              Five years of shipping.
+              Six years of shipping.
               <br />
               <span className="gradient-text">Now in production AI.</span>
             </h1>
@@ -81,58 +83,72 @@ export default function Hero() {
                   href={DISCOVERY_CALL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full tech-btn-primary px-7 py-3.5 text-[0.94rem] font-medium text-white whitespace-nowrap transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#03050a]"
+                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full tech-btn-primary px-7 py-3.5 text-[0.94rem] font-medium text-white whitespace-nowrap transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#03050a]"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <line x1="16" y1="2" x2="16" y2="6" />
-                    <line x1="8" y1="2" x2="8" y2="6" />
-                    <line x1="3" y1="10" x2="21" y2="10" />
-                  </svg>
+                  <Calendar className="h-4 w-4 shrink-0" strokeWidth={1.9} />
                   <span>Book 1-on-1 Discovery Call</span>
-                  <span aria-hidden="true">&#8599;</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={2}
+                  />
                 </a>
               </Magnetic>
 
               <a
                 href="#track-record"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-7 py-3.5 text-[0.94rem] font-medium text-text-primary whitespace-nowrap transition-all duration-200 hover:border-white/28 hover:bg-white/[0.08] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-7 py-3.5 text-[0.94rem] font-medium text-text-primary whitespace-nowrap transition-all duration-200 hover:border-white/28 hover:bg-white/[0.08] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               >
-                See our track record
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <span>See our track record</span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                  strokeWidth={1.9}
+                />
               </a>
             </div>
 
             <div className="mb-9 sm:mb-11">
               <a
                 href="#company-profile"
-                className="inline-flex items-center gap-2 font-mono text-[0.76rem] text-text-secondary transition-colors hover:text-accent-1"
+                className="group inline-flex items-center gap-2 font-mono text-[0.76rem] text-text-secondary transition-colors hover:text-accent-1"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                </svg>
-                <span>View or download our Company Profile (PDF · 9 slides) &darr;</span>
+                <FileText className="h-3.5 w-3.5 shrink-0" strokeWidth={1.9} />
+                <span>View or download our 2027 Company Profile (PDF · 9 slides)</span>
+                <ArrowDown
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"
+                  strokeWidth={2}
+                />
               </a>
             </div>
 
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 pt-6 sm:pt-7 border-t border-white/10">
-              {STUDIO_METRICS.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-3 sm:border-0 sm:bg-transparent sm:p-0"
-                >
-                  <dt className="sr-only">{metric.label}</dt>
-                  <dd className="font-display text-2xl sm:text-[1.7rem] font-bold tracking-tight text-text-primary">
-                    {metric.value}
-                  </dd>
-                  <dd className="text-[0.75rem] text-text-muted leading-snug mt-0.5">
-                    {metric.label}
-                  </dd>
-                </div>
-              ))}
+            <dl className="grid grid-cols-2 sm:grid-cols-12 gap-4 sm:gap-5 pt-6 sm:pt-7 border-t border-white/10">
+              {STUDIO_METRICS.map((metric, idx) => {
+                const isMarkets = idx === STUDIO_METRICS.length - 1;
+                return (
+                  <div
+                    key={metric.label}
+                    className={`rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-3 sm:border-0 sm:bg-transparent sm:p-0 ${
+                      isMarkets ? "col-span-2 sm:col-span-5" : "sm:col-span-2"
+                    } ${idx === 1 ? "sm:col-span-3" : ""}`}
+                  >
+                    <dt className="sr-only">{metric.label}</dt>
+                    <dd className="font-display text-2xl sm:text-[1.7rem] font-bold tracking-tight text-text-primary">
+                      {metric.value}
+                    </dd>
+                    {isMarkets ? (
+                      <dd className="mt-1 text-text-secondary leading-snug">
+                        <span className="block text-[0.7rem] text-text-muted mb-1">
+                          Active Markets
+                        </span>
+                        <MarketFlags compact />
+                      </dd>
+                    ) : (
+                      <dd className="text-[0.75rem] text-text-muted leading-snug mt-0.5">
+                        {metric.label}
+                      </dd>
+                    )}
+                  </div>
+                );
+              })}
             </dl>
           </motion.div>
 
@@ -144,7 +160,6 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.12, ease: EXPO_OUT }}
           >
             <div className="relative rounded-[26px] border border-white/12 bg-gradient-to-b from-[#111829]/92 to-[#070b14]/96 p-3.5 sm:p-5 shadow-[0_32px_90px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)]">
-              {/* Top luminous rim highlight */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-10 top-0 h-px"
@@ -154,7 +169,6 @@ export default function Hero() {
                 }}
               />
 
-              {/* Console Window Header */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3 border-b border-white/8">
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="flex items-center gap-1.5 shrink-0">

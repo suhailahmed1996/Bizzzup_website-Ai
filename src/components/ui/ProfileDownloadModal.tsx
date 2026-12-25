@@ -2,6 +2,7 @@
 
 import { useState, useEffect, type FormEvent } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Check, Download, ExternalLink, X } from "lucide-react";
 import { PROFILE_DECKS, type ProfileDeck } from "@/data/companyProfile";
 import { EXPO_OUT } from "@/lib/animations";
 import { DISCOVERY_CALL_URL } from "@/lib/links";
@@ -181,9 +182,7 @@ export default function ProfileDownloadModal() {
                 aria-label="Close download form"
                 className="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.05] text-text-secondary transition-colors hover:border-white/25 hover:text-text-primary"
               >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
+                <X className="h-4 w-4" strokeWidth={2} />
               </button>
 
               <div className="pr-12 mb-3">
@@ -213,9 +212,7 @@ export default function ProfileDownloadModal() {
                 <div className="space-y-5">
                   <div className="rounded-2xl border border-accent-2/35 bg-accent-2/[0.08] p-4 flex items-start gap-3">
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-2 text-[#04180c]">
-                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
-                      </svg>
+                      <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </span>
                     <div className="min-w-0">
                       <p className="font-display text-sm font-semibold text-text-primary">
@@ -233,7 +230,8 @@ export default function ProfileDownloadModal() {
                       download={downloadMeta.filename}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full tech-btn-primary px-6 py-3 text-[0.92rem] font-semibold text-white transition-all"
                     >
-                      <span>Download PDF Again &darr;</span>
+                      <span>Download PDF Again</span>
+                      <ArrowDown className="h-4 w-4" strokeWidth={2} />
                     </a>
 
                     <a
@@ -242,7 +240,8 @@ export default function ProfileDownloadModal() {
                       rel="noopener noreferrer"
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-[0.9rem] font-medium text-text-primary hover:border-white/30 transition-colors"
                     >
-                      <span>Open Full PDF in New Tab &#8599;</span>
+                      <span>Open Full PDF in New Tab</span>
+                      <ExternalLink className="h-4 w-4" strokeWidth={1.9} />
                     </a>
                   </div>
 
@@ -251,9 +250,10 @@ export default function ProfileDownloadModal() {
                       href={DISCOVERY_CALL_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-[0.76rem] text-accent-1 hover:underline"
+                      className="inline-flex items-center gap-1 font-mono text-[0.76rem] text-accent-1 hover:underline"
                     >
-                      Book a 45-min 1-on-1 Discovery Call &#8599;
+                      <span>Book a 45-min 1-on-1 Discovery Call</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
                     </a>
                     <button
                       type="button"
@@ -354,11 +354,7 @@ export default function ProfileDownloadModal() {
                     disabled={status === "submitting"}
                     className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full tech-btn-primary px-6 py-3.5 text-[0.94rem] font-semibold text-white transition-all active:scale-[0.99] disabled:opacity-60"
                   >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
+                    <Download className="h-4 w-4 shrink-0" strokeWidth={2} />
                     <span>
                       {status === "submitting"
                         ? "Unlocking PDF..."

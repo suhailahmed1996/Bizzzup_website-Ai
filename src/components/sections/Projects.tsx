@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS, type ProjectDetails } from "@/data/bizzzupData";
 import ProjectDetailModal from "@/components/ui/ProjectDetailModal";
 import { EXPO_OUT } from "@/lib/animations";
@@ -173,7 +174,7 @@ export default function Projects() {
                       }
                       className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-text-secondary hover:border-white/28 hover:text-text-primary transition-colors"
                     >
-                      &larr;
+                      <ArrowLeft className="h-4 w-4" strokeWidth={1.9} />
                     </button>
                     <button
                       type="button"
@@ -181,7 +182,7 @@ export default function Projects() {
                       onClick={() => selectProject((activeIndex + 1) % PROJECTS.length)}
                       className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-text-secondary hover:border-white/28 hover:text-text-primary transition-colors"
                     >
-                      &rarr;
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.9} />
                     </button>
                   </div>
                 </div>
@@ -259,10 +260,10 @@ export default function Projects() {
                       href={activeProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-[0.86rem] font-medium text-text-primary whitespace-nowrap transition-colors hover:border-white/30"
+                      className="group inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-[0.86rem] font-medium text-text-primary whitespace-nowrap transition-colors hover:border-white/30"
                     >
-                      Live Site
-                      <span aria-hidden="true">&#8599;</span>
+                      <span>Live Site</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
                     </a>
                   )}
                 </div>
