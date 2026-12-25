@@ -8,7 +8,7 @@ import { useIdleReady } from "@/hooks/useIdleReady";
 import { EXPO_OUT } from "@/lib/animations";
 import { DISCOVERY_CALL_URL } from "@/lib/links";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Calendar, FileText } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Calendar, FileText, Globe } from "lucide-react";
 import { useRef } from "react";
 
 export default function Hero() {
@@ -120,36 +120,42 @@ export default function Hero() {
               </a>
             </div>
 
-            <dl className="grid grid-cols-2 sm:grid-cols-12 gap-4 sm:gap-5 pt-6 sm:pt-7 border-t border-white/10">
-              {STUDIO_METRICS.map((metric, idx) => {
-                const isMarkets = idx === STUDIO_METRICS.length - 1;
-                return (
-                  <div
-                    key={metric.label}
-                    className={`rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-3 sm:border-0 sm:bg-transparent sm:p-0 ${
-                      isMarkets ? "col-span-2 sm:col-span-5" : "sm:col-span-2"
-                    } ${idx === 1 ? "sm:col-span-3" : ""}`}
-                  >
-                    <dt className="sr-only">{metric.label}</dt>
-                    <dd className="font-display text-2xl sm:text-[1.7rem] font-bold tracking-tight text-text-primary">
-                      {metric.value}
-                    </dd>
-                    {isMarkets ? (
-                      <dd className="mt-1 text-text-secondary leading-snug">
-                        <span className="block text-[0.7rem] text-text-muted mb-1">
-                          Active Markets
-                        </span>
-                        <MarketFlags compact />
+            <div className="pt-6 sm:pt-7 border-t border-white/10">
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-5 gap-x-6 sm:gap-0 sm:divide-x sm:divide-white/[0.08]">
+                {STUDIO_METRICS.map((metric, idx) => {
+                  const isFirst = idx === 0;
+                  const isLast = idx === STUDIO_METRICS.length - 1;
+                  return (
+                    <div
+                      key={metric.label}
+                      className={
+                        isFirst
+                          ? "sm:pr-3.5 xl:pr-5"
+                          : isLast
+                            ? "sm:pl-3.5 xl:pl-5"
+                            : "sm:px-3.5 xl:px-5"
+                      }
+                    >
+                      <dt className="sr-only">{metric.ariaLabel}</dt>
+                      <dd className="font-display text-[1.55rem] sm:text-[1.7rem] font-bold tracking-[-0.03em] tabular-nums text-text-primary leading-none">
+                        {metric.value}
                       </dd>
-                    ) : (
-                      <dd className="text-[0.75rem] text-text-muted leading-snug mt-0.5">
+                      <dd className="mt-1.5 text-[0.74rem] text-text-muted leading-snug">
                         {metric.label}
                       </dd>
-                    )}
-                  </div>
-                );
-              })}
-            </dl>
+                    </div>
+                  );
+                })}
+              </dl>
+
+              <div className="mt-5 pt-4 border-t border-white/[0.07] flex flex-wrap items-center gap-x-2.5 gap-y-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-text-muted mr-0.5">
+                  <Globe className="h-3.5 w-3.5 text-accent-1/80 shrink-0" strokeWidth={1.8} />
+                  <span>Markets</span>
+                </span>
+                <MarketFlags compact variant="pills" />
+              </div>
+            </div>
           </motion.div>
 
           {/* Right: Interactive Engineering Console */}

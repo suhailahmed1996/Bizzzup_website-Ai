@@ -1,13 +1,13 @@
 # Bizzzup AI Labs
 
-> Bizzzup AI Labs is a founder-led product design and AI engineering studio based in Chennai, India. Delivering client work continuously since 2021 for 35+ brands across India, Singapore, and Saudi Arabia, we design and engineer production AI systems—multi-agent workflows, voice AI assistants, RAG platforms, and custom business software—with fixed scope, weekly Friday demos, and 100% client IP ownership.
+> Bizzzup AI Labs is a founder-led product design and AI engineering studio based in Chennai, India. Delivering client work continuously since 2021 for 35+ brands across India, Singapore, Saudi Arabia (KSA), USA, UK, and UAE, we design and engineer production AI systems—multi-agent workflows, voice AI assistants, RAG platforms, and custom business software—with fixed scope, weekly Friday demos, and 100% client IP ownership.
 
 ## Primary References
 
 - [Complete Knowledge Base (llms-full.txt)](https://bizzzup.com/llms-full.txt): Full structured overview of Bizzzup's track record (2021–present), 7 flagship production platforms, 14 verified client case studies, testimonials, technical stack, fixed-scope engagement pricing, and direct-answer FAQs.
 - [Official Company Profile PDF (20 slides)](https://bizzzup.com/profile/bizzzup-labs-company-profile-2027.pdf): Official Bizzzup Labs Company Profile (also available on Google Slides: https://docs.google.com/presentation/d/1B42jgcSlaOEQZuENbb2lCm-L9OtezYls6tPbLUbELr4/edit).
 - [AI Engineering Studio Overview PDF (9 slides)](https://bizzzup.com/profile/bizzzup-company-profile-2027.pdf): Compact overview of capabilities, production AI work, testimonials, and fixed-scope pricing.
-- [Interactive Company Profile & Comparison](https://bizzzup.com/#company-profile): Slide-by-slide profile viewer, studio fact sheet, side-by-side build decision comparison, and 10-day kickoff gate.
+- [Company Profile & Kickoff Gate](https://bizzzup.com/#company-profile): Official 2027 Company Profile PDF download, AI Engineering Studio Overview, and 10-day kickoff gate.
 - [Homepage](https://bizzzup.com/): Interactive architecture overview, shipped product stage, client directory, pricing, and scoping contact.
 - [Track Record (2021–Present)](https://bizzzup.com/#track-record): Chronological evolution from web, brand, and UX consulting into production AI platforms across healthcare, edtech, e-commerce/D2C, and manufacturing.
 - [Products in Production](https://bizzzup.com/#projects): Architecture summaries for MERIDIAN, MediConsult (Doctor AI), Optima-Flow, Salon Operations Suite, Legal Assistant (Lawyer AI), Caption CC, and DesignT.
@@ -21,7 +21,7 @@
 - **Name**: Bizzzup AI Labs (also known as Bizzzup / Bizzzup Labs)
 - **Operating Since**: 2021
 - **Headquarters**: 105, ECR Road, Panaiyur, Chennai 600119, Tamil Nadu, India
-- **Markets Served**: India, Singapore, Saudi Arabia (plus European deep-tech partner Intuitive Neurons in Germany)
+- **Markets Served**: India, Singapore, Saudi Arabia (KSA), USA, UK, UAE (plus European deep-tech partner Intuitive Neurons in Germany)
 - **Founders**: Suhail Ahmed (Founder · Principal Design — https://www.linkedin.com/in/suhailahmed1996/) and Edwin Swanith (Co-Founder · AI/ML — https://www.linkedin.com/in/edwinswanith/)
 - **Core Industries**: Healthcare, Edtech, E-Commerce & D2C, Manufacturing & B2B
 - **1-on-1 Discovery Call (45 min)**: https://calendly.com/uxd-suhail/discussion-45mins

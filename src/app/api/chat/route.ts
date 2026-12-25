@@ -4,6 +4,7 @@ import {
   detectLeadIntent,
   extractContactDetails,
   generateContextReply,
+  getSuggestedFollowUps,
   type ChatTurn,
 } from "@/lib/chatKnowledge";
 import { createRateLimiter } from "@/lib/rateLimit";
@@ -20,30 +21,45 @@ const isRateLimited = createRateLimiter(25, 60_000);
 
 function streamTextResponse(
   text: string,
-  meta: { suggestLead: boolean; detectedEmail?: string; detectedPhone?: string },
+  meta: {
+    suggestLead: boolean;
+    detectedEmail?: string;
+    detectedPhone?: string;
+    followUps?: string[];
+  },
+  signal?: AbortSignal,
 ): Response {
   const encoder = new TextEncoder();
-  const chunks = text.match(/[\s\S]{1,36}/g) ?? [text];
+  const chunks = text.match(/[\s\S]{1,42}/g) ?? [text];
+  const delayMs = chunks.length > 18 ? 10 : 14;
 
   const readable = new ReadableStream({
     async start(controller) {
       for (const chunk of chunks) {
+        if (signal?.aborted) {
+          controller.close();
+          return;
+        }
         controller.enqueue(
           encoder.encode(`data: ${JSON.stringify({ text: chunk })}\n\n`),
         );
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
       }
-      controller.enqueue(
-        encoder.encode(
-          `data: ${JSON.stringify({
-            meta: {
-              suggestLead: meta.suggestLead,
-              detectedEmail: meta.detectedEmail,
-              detectedPhone: meta.detectedPhone,
-            },
-          })}\n\n`,
-        ),
-      );
-      controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+      if (!signal?.aborted) {
+        controller.enqueue(
+          encoder.encode(
+            `data: ${JSON.stringify({
+              meta: {
+                suggestLead: meta.suggestLead,
+                detectedEmail: meta.detectedEmail,
+                detectedPhone: meta.detectedPhone,
+                followUps: meta.followUps,
+              },
+            })}\n\n`,
+          ),
+        );
+        controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+      }
       controller.close();
     },
   });
@@ -93,11 +109,16 @@ export async function POST(req: Request) {
   const apiKey = process.env.GOOGLE_API_KEY?.trim();
   if (!apiKey) {
     const reply = generateContextReply(messages);
-    return streamTextResponse(reply.text, {
-      suggestLead: reply.suggestLead,
-      detectedEmail: reply.detectedEmail,
-      detectedPhone: reply.detectedPhone,
-    });
+    return streamTextResponse(
+      reply.text,
+      {
+        suggestLead: reply.suggestLead,
+        detectedEmail: reply.detectedEmail,
+        detectedPhone: reply.detectedPhone,
+        followUps: reply.followUps,
+      },
+      req.signal,
+    );
   }
 
   /* ─── Live Gemini streaming with automatic grounded fallback on failure ─── */
@@ -136,6 +157,7 @@ export async function POST(req: Request) {
                   suggestLead: shouldSuggestLead,
                   detectedEmail: extracted.email,
                   detectedPhone: extracted.phone,
+                  followUps: getSuggestedFollowUps(lastMessage.content),
                 },
               })}\n\n`,
             ),
@@ -156,6 +178,7 @@ export async function POST(req: Request) {
                     suggestLead: fallback.suggestLead,
                     detectedEmail: fallback.detectedEmail,
                     detectedPhone: fallback.detectedPhone,
+                    followUps: fallback.followUps,
                   },
                 })}\n\n`,
               ),
@@ -177,10 +200,15 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("Gemini init error; falling back to context engine:", err);
     const fallback = generateContextReply(messages);
-    return streamTextResponse(fallback.text, {
-      suggestLead: fallback.suggestLead,
-      detectedEmail: fallback.detectedEmail,
-      detectedPhone: fallback.detectedPhone,
-    });
+    return streamTextResponse(
+      fallback.text,
+      {
+        suggestLead: fallback.suggestLead,
+        detectedEmail: fallback.detectedEmail,
+        detectedPhone: fallback.detectedPhone,
+        followUps: fallback.followUps,
+      },
+      req.signal,
+    );
   }
 }

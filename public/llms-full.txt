@@ -14,7 +14,7 @@ Bizzzup AI Labs is a founder-led product design and AI systems engineering studi
 - **Legal / Brand Name**: Bizzzup AI Labs (Bizzzup / Bizzzup Labs)
 - **Operating Since**: 2021
 - **Studio Address**: 105, ECR Road, Panaiyur, Chennai 600119, Tamil Nadu, India
-- **Active Client Markets**: India, Singapore, Saudi Arabia, and Germany
+- **Active Client Markets**: India, Singapore, Saudi Arabia (KSA), USA, UK, UAE, and Germany
 - **Core Verticals**: Healthcare, Edtech, E-Commerce & D2C, Manufacturing & B2B Software
 - **Direct Contact**: hello@bizzzup.com | +91 9003 020 030
 - **Book 1-on-1 Discovery Call (45 min)**: https://calendly.com/uxd-suhail/discussion-45mins
@@ -162,7 +162,7 @@ A: Clients own 100% of the source code, design files, cloud accounts, models, an
 A: Google ADK, CrewAI, LangChain, and Model Context Protocol (MCP) for multi-agent orchestration; Google Gemini, Mistral, Perplexity, VAPI, Deepgram, Groq Whisper, and ElevenLabs for voice, OCR, and language pipelines; Next.js, React, NestJS, Python Flask, PostgreSQL, MongoDB Atlas, OpenSearch, Redis, BullMQ, Docker, and Google Cloud Run for application infrastructure.
 
 **Q: Does Bizzzup work with international teams outside India?**
-A: Yes. From our studio in Chennai, India, we deliver for clients across India, Singapore, Saudi Arabia, and Europe—including Intuitive Neurons (Germany), MERIDIAN (Saudi Arabia), and Evvo Technologies (Singapore).
+A: Yes. From our studio in Chennai, India, we deliver for clients across India, Singapore, Saudi Arabia (KSA), the USA, the UK, the UAE, and Europe—including Intuitive Neurons (Germany), MERIDIAN (Saudi Arabia), and Evvo Technologies (Singapore).
 
 **Q: Can we hire Bizzzup for product UX, heuristic audits, or branding without an AI build?**
 A: Yes. Our practice began in 2021 with product UX consulting, heuristic evaluations, websites, SEO, and brand identity. Many clients start with UX or a Launch Sprint and expand into custom software or AI automation once workflows are validated.

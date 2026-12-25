@@ -31,7 +31,7 @@ const SITE_URL = "https://bizzzup.com";
 const SITE_NAME = "Bizzzup AI Labs";
 const TITLE = "Bizzzup AI Labs — Product Design & Production AI Engineering Since 2021";
 const DESCRIPTION =
-  "Since 2021, Bizzzup AI Labs has delivered product UX, brand, and software for 35+ companies across India, Singapore, and Saudi Arabia. Today we engineer production AI: voice assistants, multi-agent systems, RAG platforms, and 45-day fixed-scope MVPs.";
+  "Since 2021, Bizzzup AI Labs has delivered product UX, brand, and software for 35+ companies across India, Singapore, Saudi Arabia, USA, UK, and UAE. Today we engineer production AI: voice assistants, multi-agent systems, RAG platforms, and 45-day fixed-scope MVPs.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -144,6 +144,9 @@ const jsonLd = {
         { "@type": "Country", name: "India" },
         { "@type": "Country", name: "Singapore" },
         { "@type": "Country", name: "Saudi Arabia" },
+        { "@type": "Country", name: "United States" },
+        { "@type": "Country", name: "United Kingdom" },
+        { "@type": "Country", name: "United Arab Emirates" },
       ],
       knowsAbout: [
         "Multi-Agent AI Systems",
@@ -224,7 +227,14 @@ const jsonLd = {
         addressRegion: "Tamil Nadu",
         addressCountry: "IN",
       },
-      areaServed: ["India", "Singapore", "Saudi Arabia"],
+      areaServed: [
+        "India",
+        "Singapore",
+        "Saudi Arabia",
+        "United States",
+        "United Kingdom",
+        "United Arab Emirates",
+      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Bizzzup AI Labs Engagement Models",

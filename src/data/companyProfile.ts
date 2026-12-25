@@ -38,7 +38,7 @@ export const PROFILE_SLIDES: readonly ProfileSlide[] = [
     label: "Who We Are",
     title: "Built by builders",
     summary:
-      "Chennai-based AI engineering studio delivering across India, Singapore, and Saudi Arabia with founder-led engineering and design.",
+      "Chennai-based AI engineering studio delivering across India, Singapore, KSA, USA, UK, and UAE with founder-led engineering and design.",
     src: "/profile/slides/slide-02.jpg",
   },
   {
@@ -130,7 +130,7 @@ export const EXECUTIVE_FACTS = [
   { label: "Studio", value: "Bizzzup AI Labs" },
   { label: "Operating Since", value: "2021 (35+ brands served)" },
   { label: "Headquarters", value: "Panaiyur, Chennai, India" },
-  { label: "Markets Served", value: "India · Singapore · Saudi Arabia · Germany" },
+  { label: "Markets Served", value: "India · Singapore · KSA · USA · UK · UAE · Germany" },
   { label: "Core Model", value: "Fixed scope · Friday demos · 100% client IP" },
   { label: "Leadership", value: "Suhail Ahmed & Edwin Swanith" },
 ] as const;

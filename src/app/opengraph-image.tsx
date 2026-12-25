@@ -126,7 +126,7 @@ export default function OgImage() {
               ))}
             </div>
             <span style={{ color: "#a1a1a6", fontSize: 15 }}>
-              Chennai · Singapore · Saudi Arabia
+              India · Singapore · KSA · USA · UK · UAE
             </span>
           </div>
         </div>

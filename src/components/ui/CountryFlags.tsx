@@ -65,6 +65,76 @@ export function FlagSA({ className = "h-3.5 w-5" }: { className?: string }) {
   );
 }
 
+export function FlagUS({ className = "h-3.5 w-5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      className={`${className} shrink-0 overflow-hidden rounded-[3px] ring-1 ring-white/15`}
+      role="img"
+      aria-label="United States flag"
+    >
+      <rect width="24" height="16" fill="#FFFFFF" />
+      <rect y="0" width="24" height="1.23" fill="#B22234" />
+      <rect y="2.46" width="24" height="1.23" fill="#B22234" />
+      <rect y="4.92" width="24" height="1.23" fill="#B22234" />
+      <rect y="7.38" width="24" height="1.23" fill="#B22234" />
+      <rect y="9.85" width="24" height="1.23" fill="#B22234" />
+      <rect y="12.31" width="24" height="1.23" fill="#B22234" />
+      <rect y="14.77" width="24" height="1.23" fill="#B22234" />
+      <rect width="10.5" height="8.62" fill="#3C3B6E" />
+      <g fill="#FFFFFF">
+        <circle cx="1.75" cy="1.7" r="0.48" />
+        <circle cx="4.15" cy="1.7" r="0.48" />
+        <circle cx="6.55" cy="1.7" r="0.48" />
+        <circle cx="8.95" cy="1.7" r="0.48" />
+        <circle cx="2.95" cy="3.45" r="0.48" />
+        <circle cx="5.35" cy="3.45" r="0.48" />
+        <circle cx="7.75" cy="3.45" r="0.48" />
+        <circle cx="1.75" cy="5.2" r="0.48" />
+        <circle cx="4.15" cy="5.2" r="0.48" />
+        <circle cx="6.55" cy="5.2" r="0.48" />
+        <circle cx="8.95" cy="5.2" r="0.48" />
+        <circle cx="2.95" cy="6.95" r="0.48" />
+        <circle cx="5.35" cy="6.95" r="0.48" />
+        <circle cx="7.75" cy="6.95" r="0.48" />
+      </g>
+    </svg>
+  );
+}
+
+export function FlagGB({ className = "h-3.5 w-5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      className={`${className} shrink-0 overflow-hidden rounded-[3px] ring-1 ring-white/15`}
+      role="img"
+      aria-label="United Kingdom flag"
+    >
+      <rect width="24" height="16" fill="#012169" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" strokeWidth="3.2" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" strokeWidth="1.4" />
+      <path d="M12 0V16M0 8H24" stroke="#FFFFFF" strokeWidth="4.6" />
+      <path d="M12 0V16M0 8H24" stroke="#C8102E" strokeWidth="2.6" />
+    </svg>
+  );
+}
+
+export function FlagAE({ className = "h-3.5 w-5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      className={`${className} shrink-0 overflow-hidden rounded-[3px] ring-1 ring-white/15`}
+      role="img"
+      aria-label="United Arab Emirates flag"
+    >
+      <rect x="6" y="0" width="18" height="5.33" fill="#00732F" />
+      <rect x="6" y="5.33" width="18" height="5.34" fill="#FFFFFF" />
+      <rect x="6" y="10.67" width="18" height="5.33" fill="#111111" />
+      <rect x="0" y="0" width="6" height="16" fill="#FF0000" />
+    </svg>
+  );
+}
+
 export function FlagDE({ className = "h-3.5 w-5" }: { className?: string }) {
   return (
     <svg
@@ -83,38 +153,42 @@ export function FlagDE({ className = "h-3.5 w-5" }: { className?: string }) {
 export function MarketFlags({
   includeGermany = false,
   compact = false,
+  variant = "inline",
 }: {
   includeGermany?: boolean;
   compact?: boolean;
+  variant?: "inline" | "pills";
 }) {
-  const gap = compact ? "gap-1.5" : "gap-2";
+  const isPills = variant === "pills";
+  const gap = isPills
+    ? "gap-1.5"
+    : compact
+      ? "gap-x-2.5 gap-y-1.5"
+      : "gap-x-3 gap-y-2";
   const textSize = compact ? "text-[0.72rem]" : "text-[0.8rem]";
+  const flagSize = compact ? "h-3 w-[18px]" : "h-3.5 w-5";
+  const itemClass = isPills
+    ? `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-text-secondary transition-colors hover:border-white/20 hover:text-text-primary ${textSize}`
+    : `inline-flex items-center gap-1.5 whitespace-nowrap ${textSize}`;
+
+  const markets = [
+    { name: "India", Flag: FlagIN },
+    { name: "Singapore", Flag: FlagSG },
+    { name: "KSA", Flag: FlagSA },
+    { name: "USA", Flag: FlagUS },
+    { name: "UK", Flag: FlagGB },
+    { name: "UAE", Flag: FlagAE },
+    ...(includeGermany ? [{ name: "Germany", Flag: FlagDE }] : []),
+  ];
 
   return (
     <span className={`inline-flex flex-wrap items-center ${gap}`}>
-      <span className={`inline-flex items-center gap-1.5 ${textSize}`}>
-        <FlagIN className={compact ? "h-3 w-[18px]" : "h-3.5 w-5"} />
-        <span>India</span>
-      </span>
-      <span className="text-white/25" aria-hidden="true">·</span>
-      <span className={`inline-flex items-center gap-1.5 ${textSize}`}>
-        <FlagSG className={compact ? "h-3 w-[18px]" : "h-3.5 w-5"} />
-        <span>Singapore</span>
-      </span>
-      <span className="text-white/25" aria-hidden="true">·</span>
-      <span className={`inline-flex items-center gap-1.5 ${textSize}`}>
-        <FlagSA className={compact ? "h-3 w-[18px]" : "h-3.5 w-5"} />
-        <span>KSA</span>
-      </span>
-      {includeGermany && (
-        <>
-          <span className="text-white/25" aria-hidden="true">·</span>
-          <span className={`inline-flex items-center gap-1.5 ${textSize}`}>
-            <FlagDE className={compact ? "h-3 w-[18px]" : "h-3.5 w-5"} />
-            <span>Germany</span>
-          </span>
-        </>
-      )}
+      {markets.map(({ name, Flag }) => (
+        <span key={name} className={itemClass}>
+          <Flag className={flagSize} />
+          <span>{name}</span>
+        </span>
+      ))}
     </span>
   );
 }

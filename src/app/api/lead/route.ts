@@ -127,7 +127,7 @@ export async function POST(req: Request) {
         },
         body: JSON.stringify({
           from: "Bizzzup AI Chat <contact@bizzzup.com>",
-          to: ["hello@bizzzup.com"],
+          to: ["suhail@bizzzup.com", "hello@bizzzup.com"],
           reply_to: email,
           subject: `[Bizzzup Chat Lead] ${name || email} (${phone})`,
           text: formattedMessage,

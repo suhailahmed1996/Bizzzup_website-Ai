@@ -154,15 +154,8 @@ export default function Footer() {
           <span className="font-mono text-[0.72rem] text-text-muted">
             &copy; 2021 &ndash; 2027 Bizzzup AI Labs. All rights reserved.
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-mono text-[0.72rem] text-text-muted">
+          <div className="flex flex-wrap items-center justify-center font-mono text-[0.72rem] text-text-muted">
             <MarketFlags compact />
-            <span aria-hidden="true" className="hidden sm:inline text-white/20">·</span>
-            <a href="/llms.txt" className="hover:text-accent-1 transition-colors">
-              llms.txt
-            </a>
-            <a href="/llms-full.txt" className="hover:text-accent-1 transition-colors">
-              llms-full.txt
-            </a>
           </div>
         </div>
       </div>

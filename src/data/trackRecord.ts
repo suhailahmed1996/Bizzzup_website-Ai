@@ -12,10 +12,10 @@ import type {
  */
 
 export const STUDIO_METRICS = [
-  { value: "2021", label: "Delivering client work since" },
-  { value: "35+", label: "Brands and teams served" },
-  { value: "4", label: "Core industries" },
-  { value: "3", label: "Markets: India, Singapore, KSA" },
+  { value: "2021", label: "Shipping since", ariaLabel: "Delivering client work since 2021" },
+  { value: "35+", label: "Brands served", ariaLabel: "More than 35 brands and teams served" },
+  { value: "4", label: "Core industries", ariaLabel: "4 core industries served" },
+  { value: "6", label: "Global markets", ariaLabel: "6 active markets: India, Singapore, KSA, USA, UK, UAE" },
 ] as const;
 
 export interface TrackRecordMilestone {

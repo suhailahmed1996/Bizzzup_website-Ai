@@ -359,10 +359,62 @@ details.faq-item[open] .faq-chevron {
   }
 }
 
+@keyframes chatbot-eye-blink {
+  0%,
+  44%,
+  48%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  96% {
+    transform: scaleY(0.14);
+  }
+}
+
+@keyframes chatbot-spark-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.16) rotate(10deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes chatbot-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.chatbot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chatbot-eye-blink 6.2s ease-in-out infinite;
+}
+
+.chatbot-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chatbot-spark-twinkle 3.4s ease-in-out infinite;
+}
+
+.chatbot-orbit {
+  animation: chatbot-orbit-spin 8s linear infinite;
+}
+
 .chat-bubble-shadow {
   box-shadow:
-    0 10px 30px rgba(0, 113, 227, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.18);
+    0 12px 34px rgba(0, 113, 227, 0.52),
+    0 4px 14px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(125, 211, 252, 0.25);
 }
 
 .chat-panel-shadow {

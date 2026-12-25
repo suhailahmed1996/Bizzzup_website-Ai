@@ -52,7 +52,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: "Markets",
     question: "Does Bizzzup work with international teams outside India?",
     answer:
-      "Yes. While our studio is headquartered in Chennai, India, we actively deliver for clients across India, Singapore, Saudi Arabia, and Europe—including multi-year AI product delivery for Intuitive Neurons (Germany), the MERIDIAN marketplace launched in Saudi Arabia, and custom AI model engineering for Evvo Technologies in Singapore.",
+      "Yes. While our studio is headquartered in Chennai, India, we actively deliver for clients across India, Singapore, Saudi Arabia (KSA), the USA, the UK, the UAE, and Europe—including multi-year AI product delivery for Intuitive Neurons (Germany), the MERIDIAN marketplace launched in Saudi Arabia, and custom AI model engineering for Evvo Technologies in Singapore.",
   },
   {
     id: "ux-brand-plus-ai",

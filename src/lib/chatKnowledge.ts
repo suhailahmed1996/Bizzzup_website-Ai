@@ -25,6 +25,7 @@ export interface ContextReplyResult {
   suggestLead: boolean;
   detectedEmail?: string;
   detectedPhone?: string;
+  followUps?: string[];
 }
 
 const EMAIL_RE = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
@@ -64,6 +65,7 @@ interface KnowledgeEntry {
   boostPhrases?: string[];
   answer: string;
   leadWorthy?: boolean;
+  followUps?: string[];
 }
 
 const KNOWLEDGE_BASE: KnowledgeEntry[] = [
@@ -95,6 +97,11 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     ],
     boostPhrases: ["core mvp", "launch sprint", "growth retainer", "how much", "45-day", "45 day"],
     leadWorthy: true,
+    followUps: [
+      "Walk me through the 45-day delivery process",
+      "Who owns the source code & IP?",
+      "Share relevant client case studies",
+    ],
     answer: `We work on **three transparent, fixed-scope engagement models** (agreed upfront after a 45-minute 1-on-1 discovery call—zero hourly billing):
 
 - **Launch Sprint** — **₹60–80k (~$900) · 10 days**: Landing page with waitlist, analytics wired from day one, and 1 working AI feature demo to validate demand before committing.
@@ -124,7 +131,12 @@ You can book a **45-min 1-on-1 discovery call** at [Calendly](${DISCOVERY_CALL_U
     ],
     boostPhrases: ["company profile", "download pdf", "who is bizzzup", "about bizzzup"],
     leadWorthy: false,
-    answer: `**Bizzzup AI Labs** is a founder-led product design and AI engineering studio based in Chennai, India, delivering client work continuously since **2021** for **35+ brands** across **India, Singapore, Saudi Arabia, and Germany**.
+    followUps: [
+      "How does the 45-day Core MVP & pricing work?",
+      "What AI stack do you use in production?",
+      "Share relevant client case studies",
+    ],
+    answer: `**Bizzzup AI Labs** is a founder-led product design and AI engineering studio based in Chennai, India, delivering client work continuously since **2021** for **35+ brands** across **India, Singapore, Saudi Arabia (KSA), USA, UK, UAE, and Germany**.
 
 - **Core Focus:** Multi-agent AI workflows, voice AI assistants, RAG platforms, full-stack 45-day MVPs, custom POS/CRM operations software, product UX, and brand systems.
 - **Official Company Profile (20 slides):** [Download Bizzzup Labs Company Profile PDF](/profile/bizzzup-labs-company-profile-2027.pdf) · [Google Slides](https://docs.google.com/presentation/d/1B42jgcSlaOEQZuENbb2lCm-L9OtezYls6tPbLUbELr4/edit)
@@ -155,6 +167,11 @@ You can book a **45-min 1-on-1 discovery call** at [Calendly](${DISCOVERY_CALL_U
     ],
     boostPhrases: ["discovery call", "book a call", "schedule a meeting", "whatsapp"],
     leadWorthy: true,
+    followUps: [
+      "How does the 45-day Core MVP & pricing work?",
+      "Share the 2027 Company Profile PDF",
+      "What industries do you serve?",
+    ],
     answer: `You can connect with Bizzzup AI Labs directly—no account managers in between:
 
 - **1-on-1 Discovery Call (45 min, direct with Suhail):** [Book on Calendly](${DISCOVERY_CALL_URL})
@@ -182,11 +199,16 @@ Tap **Share on WhatsApp** below to send your **email ID, phone number, and requi
     ],
     boostPhrases: ["track record", "hands on", "since 2021", "which industries"],
     leadWorthy: false,
+    followUps: [
+      "Tell me about MediConsult (Doctor AI)",
+      "Tell me about MERIDIAN marketplace",
+      "How does the 45-day Core MVP & pricing work?",
+    ],
     answer: `We've delivered hands-on client work continuously since **2021** for **35+ brands** across **4 core industries** (Healthcare, Edtech, E-Commerce & D2C, and Manufacturing & B2B):
 
 ${TRACK_RECORD.map((m) => `- **${m.period} — ${m.title}:** ${m.summary}`).join("\n")}
 
-Markets served: **India, Singapore, Saudi Arabia, and Germany**.`,
+Markets served: **India, Singapore, Saudi Arabia (KSA), USA, UK, UAE, and Germany**.`,
   },
   {
     id: "team-founders",
@@ -205,6 +227,11 @@ Markets served: **India, Singapore, Saudi Arabia, and Germany**.`,
     ],
     boostPhrases: ["who founded", "suhail ahmed", "edwin swanith"],
     leadWorthy: false,
+    followUps: [
+      "Share relevant client case studies",
+      "How does your 45-day delivery process work?",
+      "Connect me with Suhail on WhatsApp",
+    ],
     answer: `Bizzzup AI Labs is **founder-led**—you work directly with the people designing and writing the code:
 
 ${TEAM_MEMBERS.map((t) => `- **${t.fullName}** (${t.role}): ${t.bio}`).join("\n")}
@@ -238,6 +265,11 @@ Want to discuss your project directly with Suhail? [Book a 45-min 1-on-1 discove
     ],
     boostPhrases: ["multi-agent", "tech stack", "voice ai", "rag platform", "google adk", "mcp"],
     leadWorthy: true,
+    followUps: [
+      "Tell me about MediConsult (Doctor AI)",
+      "Tell me about Legal Assistant (Lawyer AI)",
+      "How much does a 45-day Core MVP cost?",
+    ],
     answer: `Our production AI architecture follows an explicit **Trigger → RAG Enrich + Multi-Model Analysis → Agent Router → Durable Execute + Vector Store** pipeline:
 
 - **Agent Orchestration:** Google ADK, CrewAI, LangChain, and Model Context Protocol (MCP)
@@ -277,6 +309,11 @@ We ship this in production across healthcare voice triage (**MediConsult**), leg
     ],
     boostPhrases: ["case studies", "client testimonials", "past work", "who have you worked with"],
     leadWorthy: true,
+    followUps: [
+      "Tell me about Salon Operations Suite",
+      "Tell me about Optima-Flow",
+      "What is your fixed-scope pricing?",
+    ],
     answer: `Highlights from **35+ brands** we have delivered for since 2021:
 
 - **Intuitive Neurons (Germany · AI & Deep Tech):** Brand, website UX, GPT mind-mapping, **Optima-Flow** visual ML workbench, and an AI note editor built end-to-end with weekly demos.
@@ -310,6 +347,11 @@ Want a relevant walkthrough for your industry? Share your details to WhatsApp be
     ],
     boostPhrases: ["how do you work", "why bizzzup", "who owns", "45-day", "after you say yes"],
     leadWorthy: true,
+    followUps: [
+      "What is your fixed-scope pricing?",
+      "Share the 2027 Company Profile PDF",
+      "Connect me with Suhail on WhatsApp",
+    ],
     answer: `How Bizzzup delivers (and compares against hiring in-house or a typical agency):
 
 - **45-Day Core MVP Cadence:** Days 1–5 Discovery → Days 6–10 Architecture & Fixed Roadmap → Days 11–18 UX & Prototype → Days 19–35 Engineering (live demo every Friday) → Days 36–40 QA & Security → Days 41–45 Launch & Full Handover.
@@ -341,6 +383,11 @@ Want a relevant walkthrough for your industry? Share your details to WhatsApp be
     ],
     boostPhrases: ["d2c", "e-commerce", "automate our d2c", "seo aeo geo"],
     leadWorthy: true,
+    followUps: [
+      "Tell me about MERIDIAN marketplace",
+      "Tell me about DesignT",
+      "How does the 10-day Launch Sprint work?",
+    ],
     answer: `For **D2C, e-commerce, and multi-branch operations**, we connect acquisition, conversion, retention, and backend ops into one system:
 
 - **AI Commerce & Marketplaces:** Engineered **MERIDIAN** (launched in Saudi Arabia: ~111 API endpoints, 12 modules, OpenSearch, BullMQ) and **DesignT** (conversational Gemini Vision apparel studio + Razorpay checkout).
@@ -396,6 +443,11 @@ ${stack}${live}
 
 Want to build something similar for your team? Tap **Share on WhatsApp** below or [book a 45-min 1-on-1 discovery call](${DISCOVERY_CALL_URL}).`,
         suggestLead: true,
+        followUps: [
+          "What is your fixed-scope pricing?",
+          "Walk me through the 45-day delivery process",
+          "Show me other shipped AI products",
+        ],
       };
     }
   }
@@ -416,11 +468,46 @@ ${study.outcomes.map((o) => `- ${o}`).join("\n")}
 
 Would you like to scope a similar engagement? Share your email & phone to WhatsApp below or [book a 1-on-1 discovery call](${DISCOVERY_CALL_URL}).`,
         suggestLead: true,
+        followUps: [
+          "What is your fixed-scope pricing?",
+          "What AI stack do you use in production?",
+          "Connect me with Suhail on WhatsApp",
+        ],
       };
     }
   }
 
   return null;
+}
+
+export function getSuggestedFollowUps(query: string): string[] {
+  const lower = query.toLowerCase();
+  if (/price|cost|mvp|sprint|retainer|budget|quote/.test(lower)) {
+    return [
+      "Walk me through the 45-day delivery process",
+      "Who owns the source code & IP?",
+      "Share relevant client case studies",
+    ];
+  }
+  if (/agent|voice|rag|stack|llm|gemini|crewai|mcp/.test(lower)) {
+    return [
+      "Tell me about MediConsult (Doctor AI)",
+      "Tell me about Legal Assistant (Lawyer AI)",
+      "How much does a 45-day Core MVP cost?",
+    ];
+  }
+  if (/d2c|ecommerce|store|shopify|pos|salon|meridian|designt/.test(lower)) {
+    return [
+      "Tell me about MERIDIAN marketplace",
+      "Tell me about DesignT",
+      "How does the 10-day Launch Sprint work?",
+    ];
+  }
+  return [
+    "How does the 45-day Core MVP & pricing work?",
+    "Share relevant client case studies",
+    "Share the 2027 Company Profile PDF",
+  ];
 }
 
 export function generateContextReply(messages: ChatTurn[]): ContextReplyResult {
@@ -469,6 +556,11 @@ What would you like to explore?
 - **AI agents, voice AI, or D2C automation**
 - **Connect directly with Suhail on WhatsApp**`,
       suggestLead: false,
+      followUps: [
+        "How does the 45-day Core MVP & pricing work?",
+        "Share relevant client case studies",
+        "What AI stack do you use in production?",
+      ],
     };
   }
 
@@ -522,6 +614,7 @@ What would you like to explore?
       suggestLead: Boolean(bestEntry.leadWorthy || detectLeadIntent(lastUserMsg) || userMessageCount >= 2),
       detectedEmail: email,
       detectedPhone: phone,
+      followUps: bestEntry.followUps ?? getSuggestedFollowUps(lastUserMsg),
     };
   }
 
@@ -550,6 +643,7 @@ If you'd like to discuss your specific use case, tap **Share on WhatsApp** below
       suggestLead: true,
       detectedEmail: email,
       detectedPhone: phone,
+      followUps: getSuggestedFollowUps(lastUserMsg),
     };
   }
 
@@ -568,6 +662,11 @@ Share your **email ID and phone number** via the **WhatsApp** card below so Suha
     suggestLead: true,
     detectedEmail: email,
     detectedPhone: phone,
+    followUps: [
+      "How does the 45-day Core MVP & pricing work?",
+      "Share relevant client case studies",
+      "Share the 2027 Company Profile PDF",
+    ],
   };
 }
 
