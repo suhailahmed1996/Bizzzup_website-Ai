@@ -1,271 +1,140 @@
 "use client";
 
-import { useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { TEAM_MEMBERS } from "@/data/bizzzupData";
 import TiltedCard from "@/components/ui/TiltedCard";
-import {
-  useReplay,
-  containerVariants,
-  fadeUpVariants,
-  fadeUpBlurVariants,
-  scaleLineVariants,
-  EXPO_OUT,
-} from "@/lib/animations";
-
-/* ── Team data ── */
-
-const MEMBERS = [
-  {
-    name: "Suhail",
-    initial: "S",
-    role: "Founder · Principal Design",
-    bio: "Orchestrates vision, design systems, and the creative direction behind every Bizzzup product.",
-    gradient: "linear-gradient(135deg, var(--color-accent-1), var(--color-accent-2))",
-    ringColor: "var(--color-accent-1)",
-  },
-  {
-    name: "Edwin Swanith",
-    initial: "E",
-    role: "Co-Founder · AI/ML Specialist",
-    bio: "Architects multi-agent systems and ML pipelines — from research prototypes to production scale.",
-    gradient: "linear-gradient(135deg, var(--color-accent-2), var(--color-accent-1))",
-    ringColor: "var(--color-accent-2)",
-  },
-  {
-    name: "Kishore",
-    initial: "K",
-    role: "AI Engineer",
-    bio: "Builds RAG platforms, fine-tuning workflows, and the inference infrastructure that powers our stack.",
-    gradient: "linear-gradient(135deg, var(--color-accent-3), var(--color-accent-1))",
-    ringColor: "var(--color-accent-3)",
-  },
-  {
-    name: "Vikram",
-    initial: "V",
-    role: "AI Engineer",
-    bio: "Develops voice interfaces, automation pipelines, and real-time AI integrations across the product suite.",
-    gradient: "linear-gradient(135deg, var(--color-accent-1), var(--color-accent-3))",
-    ringColor: "var(--color-accent-1)",
-  },
-];
-
-/* ── Avatar with rotating ring ── */
-
-function Avatar({
-  initial,
-  gradient,
-  ringColor,
-  prefersReduced,
-  large,
-}: {
-  initial: string;
-  gradient: string;
-  ringColor: string;
-  prefersReduced: boolean | null;
-  large?: boolean;
-}) {
-  return (
-    <div
-      className={
-        large
-          ? "relative h-28 w-28 sm:h-32 sm:w-32"
-          : "relative h-20 w-20 sm:h-24 sm:w-24"
-      }
-    >
-      {/* Rotating ring — constant speed, will-change for GPU compositing */}
-      {!prefersReduced && (
-        <motion.div
-          className="absolute -inset-1 rounded-full"
-          style={{
-            background: `conic-gradient(from 0deg, ${ringColor}, transparent 40%, ${ringColor})`,
-            opacity: 0.6,
-            willChange: "transform",
-          }}
-          animate={{ rotate: 360 }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        />
-      )}
-      {/* Avatar circle */}
-      <div
-        className="absolute inset-0 rounded-full flex items-center justify-center"
-        style={{ background: gradient }}
-      >
-        <span
-          className={
-            large
-              ? "font-display text-4xl font-bold text-white sm:text-5xl"
-              : "font-display text-2xl font-bold text-white sm:text-3xl"
-          }
-        >
-          {initial}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-/* ── Single card ── */
-
-function TeamCard({
-  member,
-  prefersReduced,
-}: {
-  member: (typeof MEMBERS)[number];
-  prefersReduced: boolean | null;
-}) {
-  const [hovered, setHovered] = useState(false);
-  const tiltDisabled = !!prefersReduced;
-
-  return (
-    <motion.div
-      variants={prefersReduced ? undefined : fadeUpBlurVariants}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="clip-corner-xl relative overflow-visible border border-border bg-bg-card p-7 transition-colors duration-400 sm:p-9"
-      style={{
-        background: hovered
-          ? "linear-gradient(180deg, var(--color-bg-card-hover) 0%, var(--color-bg-card) 100%)"
-          : undefined,
-      }}
-    >
-      {/* Tilted avatar — framer-motion TiltedCard */}
-      <div className="mb-6 flex justify-center">
-        <TiltedCard
-          disabled={tiltDisabled}
-          containerWidth="min(100%, 220px)"
-          containerHeight="220px"
-          imageWidth="220px"
-          imageHeight="220px"
-          captionText={member.name}
-          altText={member.name}
-          showTooltip={!tiltDisabled}
-          showMobileWarning={false}
-          displayOverlayContent
-          rotateAmplitude={20}
-          scaleOnHover={1.1}
-          overlayContent={
-            <p className="max-w-[200px] text-center font-mono text-[0.72rem] leading-snug text-accent-1">
-              {member.role}
-            </p>
-          }
-        >
-          <div className="flex h-full w-full items-center justify-center bg-bg-deep">
-            <Avatar
-              initial={member.initial}
-              gradient={member.gradient}
-              ringColor={member.ringColor}
-              prefersReduced={prefersReduced}
-              large
-            />
-          </div>
-        </TiltedCard>
-      </div>
-
-      <h3 className="mb-1 font-display text-2xl font-bold text-text-primary">
-        {member.name}
-      </h3>
-
-      <span className="mb-3 block font-mono text-[0.8rem] tracking-wide text-accent-1">
-        {member.role}
-      </span>
-
-      <motion.p
-        className="text-[1rem] leading-[1.7] text-text-secondary"
-        animate={{ opacity: hovered ? 1 : 0.7 }}
-        transition={{ duration: 0.3 }}
-      >
-        {member.bio}
-      </motion.p>
-
-      <motion.div
-        className="absolute bottom-0 left-0 right-0 h-[2px]"
-        style={{
-          background: member.gradient,
-          transformOrigin: "left",
-        }}
-        initial={{ scaleX: 0 }}
-        animate={hovered ? { scaleX: 1 } : { scaleX: 0 }}
-        transition={{ duration: 0.4, ease: EXPO_OUT }}
-      />
-    </motion.div>
-  );
-}
-
-/* ── Section ── */
+import { EXPO_OUT } from "@/lib/animations";
 
 export default function Team() {
-  const ref = useRef<HTMLElement>(null);
-  const [isInView, replayKey] = useReplay(ref, { margin: "-80px" });
   const prefersReduced = useReducedMotion();
 
   return (
     <section
-      ref={ref}
       id="team"
-      className="relative py-10 sm:py-12 lg:py-14 bg-bg-deep"
+      className="relative bg-bg-deep py-16 sm:py-22 lg:py-28 overflow-hidden"
     >
-      <motion.div
-        key={replayKey}
-        className="mx-auto max-w-[1400px] px-6 lg:px-10"
-        variants={prefersReduced ? undefined : containerVariants}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-      >
-        {/* Section heading — centered */}
-        <motion.div
-          variants={prefersReduced ? undefined : fadeUpVariants}
-          className="text-center mb-14 sm:mb-18"
-        >
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <motion.span
-              variants={prefersReduced ? undefined : scaleLineVariants}
-              className="block h-px w-[30px] bg-accent-1"
-            />
-            <span className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.14em] text-accent-1">
-              The People
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <span className="block h-px w-6 bg-accent-1" />
+            <span className="font-mono text-[0.74rem] font-medium uppercase tracking-[0.14em] text-accent-1">
+              Founder-led team
             </span>
-            <motion.span
-              variants={prefersReduced ? undefined : scaleLineVariants}
-              className="block h-px w-[30px] bg-accent-1"
-            />
+            <span className="block h-px w-6 bg-accent-1" />
           </div>
-
           <h2
-            className="font-display font-[800] leading-[1.15] text-text-primary"
-            style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)" }}
+            className="font-display font-bold leading-[1.08] tracking-[-0.028em] text-text-primary mb-4"
+            style={{ fontSize: "clamp(2rem, 4.4vw, 3.4rem)" }}
           >
-            Built by{" "}
-            <span className="gradient-text italic">builders</span>
+            Built by <span className="gradient-text">builders.</span>
           </h2>
-        </motion.div>
+          <p className="text-[1rem] sm:text-[1.04rem] leading-relaxed text-text-secondary">
+            You work directly with the people who design and write the code. No account managers in between.
+          </p>
+        </div>
 
-        {/* Grid — proper responsive with Tailwind */}
-        <motion.div
-          variants={
-            prefersReduced
-              ? undefined
-              : {
-                  hidden: {},
-                  visible: {
-                    transition: { staggerChildren: 0.12, delayChildren: 0.05 },
-                  },
-                }
-          }
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6"
-        >
-          {MEMBERS.map((member) => (
-            <TeamCard
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+          {TEAM_MEMBERS.map((member, i) => (
+            <motion.div
               key={member.name}
-              member={member}
-              prefersReduced={prefersReduced}
-            />
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
+              transition={{ duration: 0.35, delay: i * 0.04, ease: EXPO_OUT }}
+              className="apple-card apple-card-hover rounded-[24px] p-6 sm:p-7 flex flex-col items-center text-center"
+            >
+              {/* Precision Portrait Frame */}
+              <div className="mb-5 flex h-[156px] w-full items-center justify-center">
+                <TiltedCard
+                  disabled={!!prefersReduced}
+                  containerWidth="156px"
+                  containerHeight="156px"
+                  imageWidth="156px"
+                  imageHeight="156px"
+                  captionText={member.name}
+                  showTooltip={false}
+                  showMobileWarning={false}
+                  rotateAmplitude={12}
+                  scaleOnHover={1.04}
+                >
+                  <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-white/12 bg-[#070b14] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+                    {member.image ? (
+                      <Image
+                        src={member.image}
+                        alt={`${member.fullName} — ${member.role}`}
+                        fill
+                        sizes="156px"
+                        className="object-cover object-top"
+                      />
+                    ) : (
+                      <>
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 opacity-20"
+                          style={{
+                            background: `radial-gradient(circle at 50% 35%, ${member.ringColor}, transparent 70%)`,
+                          }}
+                        />
+                        <div
+                          className="relative flex h-24 w-24 items-center justify-center rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.55)] ring-2 ring-white/15"
+                          style={{ background: member.gradient }}
+                        >
+                          <span className="font-display text-3xl font-bold tracking-tight text-white">
+                            {member.initial}
+                          </span>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </TiltedCard>
+              </div>
+
+              <h3 className="font-display text-xl font-bold text-text-primary mb-1">
+                {member.name}
+              </h3>
+
+              <p className="font-mono text-[0.74rem] tracking-wide text-accent-1 mb-3 min-h-[1.25rem]">
+                {member.role}
+              </p>
+
+              <p className="text-[0.91rem] leading-[1.66] text-text-secondary mb-5">
+                {member.bio}
+              </p>
+
+              <div className="mt-auto w-full pt-4 border-t border-white/8 flex flex-col items-center gap-3">
+                <div className="flex flex-wrap justify-center gap-1.5">
+                  {member.focus.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[0.63rem] text-text-muted"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {member.linkedin && (
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-accent-1/25 bg-accent-1/10 px-3 py-1 font-mono text-[0.68rem] text-accent-1 transition-colors hover:border-accent-1/55 hover:bg-accent-1/18"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect x="2" y="9" width="4" height="12" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                    <span>LinkedIn</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                )}
+              </div>
+            </motion.div>
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

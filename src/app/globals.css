@@ -1,72 +1,83 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg-deep: #fafaf8;
-  --color-bg-surface: #f5f4f0;
-  --color-bg-card: #ffffff;
-  --color-bg-card-hover: #f7f6f3;
-  --color-accent-1: #4f46e5;
-  --color-accent-2: #0d9488;
-  --color-accent-3: #7c3aed;
-  --color-accent-glow: rgba(79, 70, 229, 0.06);
+  --color-bg-deep: #03050a;
+  --color-bg-surface: #070b14;
+  --color-bg-card: #0c111d;
+  --color-bg-card-hover: #131b2c;
+  --color-accent-1: #2997ff;
+  --color-accent-2: #30d158;
+  --color-accent-3: #8e7dff;
+  --color-accent-cyan: #38bdf8;
+  --color-accent-glow: rgba(41, 151, 255, 0.14);
   --color-white: #ffffff;
-  --color-text-primary: #1a1a1a;
-  --color-text-secondary: #5c5c5c;
-  --color-text-muted: #9a9a9a;
-  --color-border: #e8e6e1;
-  --color-border-hover: #d4d1ca;
-  --color-border-accent: rgba(79, 70, 229, 0.15);
-  --font-display: "Plus Jakarta Sans", sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --color-text-primary: #f5f7fb;
+  --color-text-secondary: #a1a8b8;
+  --color-text-muted: #6c7486;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-hover: rgba(255, 255, 255, 0.22);
+  --color-border-accent: rgba(41, 151, 255, 0.36);
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
+  color-scheme: dark;
+  --header-height: 76px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
   --gradient-1: linear-gradient(
-    135deg,
-    var(--color-accent-1) 0%,
-    var(--color-accent-2) 100%
+    115deg,
+    #2997ff 0%,
+    #38bdf8 38%,
+    #8e7dff 72%,
+    #30d158 100%
   );
   --gradient-2: linear-gradient(
-    135deg,
-    var(--color-bg-deep) 0%,
-    var(--color-bg-surface) 50%,
-    var(--color-bg-card-hover) 100%
+    180deg,
+    #03050a 0%,
+    #070b14 60%,
+    #0c111d 100%
   );
   --gradient-mesh:
     radial-gradient(
-      ellipse at 20% 50%,
-      color-mix(in srgb, var(--color-accent-1) 3%, transparent) 0%,
-      transparent 50%
+      ellipse 70% 50% at 20% 10%,
+      rgba(41, 151, 255, 0.1) 0%,
+      transparent 65%
     ),
     radial-gradient(
-      ellipse at 80% 20%,
-      color-mix(in srgb, var(--color-accent-2) 2%, transparent) 0%,
-      transparent 50%
+      ellipse 55% 45% at 85% 20%,
+      rgba(142, 125, 255, 0.09) 0%,
+      transparent 65%
     ),
     radial-gradient(
-      ellipse at 50% 80%,
-      color-mix(in srgb, var(--color-accent-3) 2%, transparent) 0%,
-      transparent 50%
+      ellipse 50% 45% at 50% 90%,
+      rgba(56, 189, 248, 0.06) 0%,
+      transparent 65%
     );
+  scrollbar-color: rgba(255, 255, 255, 0.22) #070b14;
 }
 
-/* One vertical scroll root: avoid overflow-x on html/body. A non-visible
-   overflow-x on the root forces overflow-y to `auto` on that same element;
-   combined with the viewport scroll that can show as two vertical bars in
-   Chromium / Edge. Clip X on an in-flow wrapper that grows with content
-   instead (see layout `.site-root`). */
+/* One vertical scroll root; scroll-padding-top prevents anchored targets from
+   landing behind the fixed glass navigation bar. */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
   scrollbar-width: thin;
-  scrollbar-color: var(--color-border-hover) var(--color-bg-surface);
+  background: #03050a;
+  color: #f5f7fb;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: var(--header-height);
 }
 
 .site-root {
   min-width: 0;
   overflow-x: hidden;
+  background: #03050a;
 }
 
 @supports (overflow-x: clip) {
@@ -80,128 +91,188 @@ body {
   background: var(--color-bg-deep);
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   line-height: 1.6;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-accent-1) 12%, transparent);
-  color: var(--color-text-primary);
+  background: rgba(41, 151, 255, 0.3);
+  color: #ffffff;
 }
 
-::-webkit-scrollbar {
-  width: 5px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-bg-surface);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-border-hover);
-  border-radius: 3px;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-img {
-  max-width: 100%;
-  display: block;
-}
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070b14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+  }
 }
 
-/* Gradient text utility */
+/* Hide scrollbars cleanly for horizontal pill strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+}
+
+/* Native dialog scroll lock & backdrop polish */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Precision engineering blueprint grid & dot backdrops */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
+}
+
+.tech-dot-bg {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 30%, transparent 100%);
+}
+
+/* Flagship tech-company gradient typography */
 .gradient-text {
-  background: var(--gradient-1);
+  background: linear-gradient(120deg, #ffffff 8%, #9cd4ff 48%, #2997ff 96%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  padding-inline-end: 0.12em;
-  margin-inline-end: -0.12em;
+  padding-inline-end: 0.08em;
+  margin-inline-end: -0.08em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
-/* Clip path utility for signature cut corners */
-.clip-corner-sm {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 6px) 0,
-    100% 6px,
-    100% 100%,
-    6px 100%,
-    0 calc(100% - 6px)
-  );
-}
-.clip-corner-md {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 10px) 0,
-    100% 10px,
-    100% 100%,
-    10px 100%,
-    0 calc(100% - 10px)
-  );
-}
-.clip-corner-lg {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 12px) 0,
-    100% 12px,
-    100% 100%,
-    12px 100%,
-    0 calc(100% - 12px)
-  );
-}
-.clip-corner-xl {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 18px) 0,
-    100% 18px,
-    100% 100%,
-    18px 100%,
-    0 calc(100% - 18px)
-  );
-}
-.clip-corner-card {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 16px) 0,
-    100% 16px,
-    100% 100%,
-    16px 100%,
-    0 calc(100% - 16px)
-  );
-}
-.clip-corner-case {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 20px) 0,
-    100% 20px,
-    100% 100%,
-    20px 100%,
-    0 calc(100% - 20px)
-  );
+.gradient-text-prism {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-inline-end: 0.08em;
+  margin-inline-end: -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-/* Section divider */
+/* Crisp hardware radii */
+.clip-corner-sm {
+  border-radius: 10px;
+}
+.clip-corner-md {
+  border-radius: 9999px;
+}
+.clip-corner-lg {
+  border-radius: 16px;
+}
+.clip-corner-xl {
+  border-radius: 24px;
+}
+.clip-corner-card {
+  border-radius: 24px;
+}
+.clip-corner-case {
+  border-radius: 28px;
+}
+
+/* Machined flagship tech card surface with top metallic rim light */
+.apple-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 26, 42, 0.86) 0%,
+    rgba(11, 15, 25, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 20px 52px rgba(0, 0, 0, 0.5);
+}
+
+.apple-card-hover {
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    border-color 0.3s ease,
+    box-shadow 0.35s var(--ease-out-expo),
+    background 0.3s ease;
+}
+
+.apple-card-hover:hover {
+  border-color: rgba(148, 197, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 64px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(41, 151, 255, 0.16),
+    0 0 36px rgba(41, 151, 255, 0.08);
+}
+
+/* Crisp technical button sheen */
+.tech-btn-primary {
+  background: linear-gradient(180deg, #1b82f2 0%, #0066d6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 24px rgba(0, 113, 227, 0.38);
+}
+
+.tech-btn-primary:hover {
+  background: linear-gradient(180deg, #2a90ff 0%, #0071e3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 10px 32px rgba(41, 151, 255, 0.48);
+}
+
+/* Hairline section divider with central azure gleam */
 .section-divider {
   height: 1px;
   background: linear-gradient(
     to right,
-    transparent,
-    var(--color-border),
-    transparent
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(41, 151, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.08) 75%,
+    transparent 100%
   );
-  max-width: 1300px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
-/* Nav link hover underline that grows from left */
+/* Nav link hover underline */
 .nav-link::after {
   content: "";
   position: absolute;
@@ -216,7 +287,18 @@ button {
   width: 100%;
 }
 
-/* Premium animation keyframes */
+/* Native details FAQ styling */
+details.faq-item summary {
+  list-style: none;
+}
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+details.faq-item[open] .faq-chevron {
+  transform: rotate(45deg);
+}
+
+/* Keyframes */
 @keyframes gradient-shift {
   0% {
     background-position: 0% 50%;
@@ -239,17 +321,6 @@ button {
   }
 }
 
-@keyframes pulse-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.4;
-  }
-  100% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-}
-
 @keyframes typing-dot {
   0%,
   60%,
@@ -261,7 +332,21 @@ button {
   }
 }
 
-/* ─── chatbot animations ─── */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.32;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
 @keyframes chat-status-pulse {
   0%,
   100% {
@@ -274,26 +359,24 @@ button {
   }
 }
 
-/* ─── chatbot shadows (use accent tokens, no hardcoded rgba) ─── */
 .chat-bubble-shadow {
   box-shadow:
-    0 6px 24px color-mix(in srgb, var(--color-accent-1) 35%, transparent),
-    0 2px 10px color-mix(in srgb, var(--color-accent-1) 18%, transparent);
+    0 10px 30px rgba(0, 113, 227, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
 }
+
 .chat-panel-shadow {
   box-shadow:
-    0 24px 80px color-mix(in srgb, var(--color-accent-1) 8%, transparent),
-    0 8px 32px color-mix(in srgb, var(--color-text-primary) 6%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--color-accent-1) 4%, transparent);
+    0 32px 90px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
-/* Gradient text shimmer modifier */
 .gradient-text.shimmer {
   background-size: 200% auto;
-  animation: gradient-shift 4s linear infinite;
+  animation: gradient-shift 5s linear infinite;
 }
 
-/* Marquee animation */
+/* Marquee */
 @keyframes marquee-scroll {
   from {
     transform: translate3d(0, 0, 0);
@@ -314,7 +397,7 @@ button {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: min(28vw, 140px);
+  width: min(24vw, 150px);
   z-index: 2;
   pointer-events: none;
 }
@@ -323,8 +406,8 @@ button {
   left: 0;
   background: linear-gradient(
     to right,
-    var(--color-bg-surface) 0%,
-    color-mix(in srgb, var(--color-bg-surface) 85%, transparent) 45%,
+    #070b14 0%,
+    rgba(7, 11, 20, 0.85) 45%,
     transparent 100%
   );
 }
@@ -333,17 +416,13 @@ button {
   right: 0;
   background: linear-gradient(
     to left,
-    var(--color-bg-surface) 0%,
-    color-mix(in srgb, var(--color-bg-surface) 85%, transparent) 45%,
+    #070b14 0%,
+    rgba(7, 11, 20, 0.85) 45%,
     transparent 100%
   );
 }
 
-/* Pause so people can read; feels more premium than racing text */
-.marquee-wrapper:hover .marquee-track {
-  animation-play-state: paused;
-}
-
+.marquee-wrapper:hover .marquee-track,
 .marquee-wrapper.is-dragging .marquee-track {
   animation-play-state: paused;
 }
@@ -356,39 +435,22 @@ button {
   cursor: grabbing;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation-duration: 200s !important;
-  }
-
-  .marquee-wrapper.is-grabbable {
-    cursor: default;
-  }
-}
-
-/* Marquee labels — depth read as premium (gradient ink, not flat gray) */
 .marquee-item {
   position: relative;
 }
 
 .marquee-label {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.32rem, 3.15vw, 2.28rem);
-  line-height: 1.08;
-  letter-spacing: 0.035em;
-  font-feature-settings:
-    "kern" 1,
-    "liga" 1;
-  -webkit-font-smoothing: antialiased;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2.4vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   background: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--color-text-primary) 58%, var(--color-accent-1)) 0%,
-    var(--color-text-primary) 26%,
-    color-mix(in srgb, var(--color-text-primary) 78%, var(--color-accent-3)) 50%,
-    var(--color-text-primary) 70%,
-    color-mix(in srgb, var(--color-text-primary) 68%, var(--color-accent-2))
-      100%
+    105deg,
+    rgba(245, 247, 251, 0.62) 0%,
+    #f5f7fb 38%,
+    rgba(161, 168, 184, 0.85) 72%,
+    rgba(41, 151, 255, 0.88) 100%
   );
   background-size: 140% 100%;
   -webkit-background-clip: text;
@@ -397,26 +459,22 @@ button {
   color: transparent;
   padding-inline-end: 0.08em;
   margin-inline-end: -0.08em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
   transition:
-    filter 0.45s var(--ease-out-expo),
-    background-position 0.6s var(--ease-out-expo);
+    filter 0.4s var(--ease-out-expo),
+    background-position 0.5s var(--ease-out-expo);
 }
 
 .marquee-item:hover .marquee-label {
   background-image: linear-gradient(
     118deg,
-    var(--color-accent-1) 0%,
-    var(--color-accent-3) 38%,
-    var(--color-accent-2) 72%,
-    color-mix(in srgb, var(--color-accent-1) 85%, white) 100%
+    #ffffff 0%,
+    #2997ff 45%,
+    #8e7dff 80%,
+    #30d158 100%
   );
   background-size: 160% 100%;
-  background-position: 12% 50%;
-  filter: drop-shadow(
-    0 2px 14px color-mix(in srgb, var(--color-accent-1) 22%, transparent)
-  );
+  background-position: 15% 50%;
+  filter: drop-shadow(0 0 18px rgba(41, 151, 255, 0.35));
 }
 
 .marquee-label-line {
@@ -428,67 +486,13 @@ button {
   transform: scaleX(1);
 }
 
-/* Feature row responsive grid */
-.feature-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-
-@media (min-width: 900px) {
-  .feature-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-  }
-  .feature-grid--reversed > :first-child {
-    order: 2;
-  }
-  .feature-grid--reversed > :last-child {
-    order: 1;
-  }
-}
-
-/* Smooth section transitions */
-.section-transition-down {
-  position: relative;
-}
-.section-transition-down::after {
-  content: "";
-  position: absolute;
-  bottom: -60px;
-  left: 0;
-  right: 0;
-  height: 120px;
-  background: linear-gradient(
-    to bottom,
-    var(--color-bg-deep),
-    var(--color-bg-surface)
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-.section-transition-up {
-  position: relative;
-}
-.section-transition-up::after {
-  content: "";
-  position: absolute;
-  bottom: -60px;
-  left: 0;
-  right: 0;
-  height: 120px;
-  background: linear-gradient(
-    to bottom,
-    var(--color-bg-surface),
-    var(--color-bg-deep)
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation-duration: 200s !important;
+  }
+  .marquee-wrapper.is-grabbable {
+    cursor: default;
+  }
   *,
   *::before,
   *::after {

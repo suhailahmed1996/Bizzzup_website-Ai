@@ -28,22 +28,22 @@ export default function ScrollToTopButton() {
       onClick={scrollToTop}
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
-      className={`clip-corner-md fixed z-[1020] flex h-12 w-12 min-h-12 min-w-12 items-center justify-center border border-border bg-bg-card text-text-primary shadow-[0_8px_28px_color-mix(in_srgb,var(--color-text-primary)_8%,transparent)] transition-all duration-300 hover:border-accent-1/35 hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/40 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-deep left-[max(1.25rem,env(safe-area-inset-left,0px))] bottom-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:left-[max(1.5rem,env(safe-area-inset-left,0px))] ${
+      className={`fixed z-[1020] flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#16161c]/90 text-text-primary backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-300 hover:border-accent-1/60 hover:text-accent-1 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-deep right-[max(5.5rem,calc(env(safe-area-inset-right,0px)+4.5rem))] bottom-[max(1.5rem,env(safe-area-inset-bottom,0px))] ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-2 opacity-0"
       }`}
     >
       <svg
-        width="20"
-        height="20"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        aria-hidden
+        aria-hidden="true"
       >
         <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>

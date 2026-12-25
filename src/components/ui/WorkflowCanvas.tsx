@@ -11,7 +11,7 @@ import { motion, type MotionValue, useTransform } from "framer-motion";
 import { EXPO_OUT } from "@/lib/animations";
 
 /* ------------------------------------------------------------------ */
-/*  Workflow Step Data                                                  */
+/*  Workflow Step Data                                                 */
 /* ------------------------------------------------------------------ */
 
 interface WorkflowStep {
@@ -22,10 +22,9 @@ interface WorkflowStep {
   h: number;
   label: string;
   sublabel: string;
-  icon: string; // SVG path data
+  icon: string;
   accent: 1 | 2 | 3;
   delay: number;
-  /** Shown in the HTML inspector panel */
   detail: string;
   metrics: readonly [string, string];
 }
@@ -34,90 +33,95 @@ const STEPS: WorkflowStep[] = [
   {
     id: "trigger",
     x: 20,
-    y: 170,
-    w: 120,
-    h: 72,
+    y: 164,
+    w: 122,
+    h: 74,
     label: "Trigger",
     sublabel: "Webhook / Schedule",
     icon: "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
     accent: 1,
     delay: 0,
-    detail: "Ingress events from schedulers or signed HTTP hooks with idempotency keys.",
-    metrics: ["p50 4ms", "Queue 0"],
+    detail:
+      "Ingress events from schedulers or signed HTTP hooks with idempotency keys.",
+    metrics: ["Stage 01", "Idempotent"],
   },
   {
     id: "enrich",
     x: 190,
-    y: 100,
-    w: 120,
-    h: 72,
+    y: 96,
+    w: 122,
+    h: 74,
     label: "Enrich Data",
     sublabel: "RAG + Context",
     icon: "M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7M9 12h6M12 9v6M1 4h22",
     accent: 2,
-    delay: 0.12,
-    detail: "Retrieval augments the working set before scoring so agents see grounded facts.",
-    metrics: ["Chunks 12", "Recall 0.94"],
+    delay: 0.06,
+    detail:
+      "Retrieval augments the working set before scoring so agents operate on grounded context.",
+    metrics: ["Stage 02", "Grounded RAG"],
   },
   {
     id: "analyze",
     x: 190,
-    y: 240,
-    w: 120,
-    h: 72,
+    y: 234,
+    w: 122,
+    h: 74,
     label: "AI Analysis",
     sublabel: "Multi-Model",
     icon: "M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9 10l2 2 4-4",
     accent: 3,
-    delay: 0.18,
-    detail: "Parallel model calls with consensus scoring and calibrated confidence bands.",
-    metrics: ["Models 3", "Votes 5"],
+    delay: 0.1,
+    detail:
+      "Parallel model calls with structured extraction and calibrated confidence checks.",
+    metrics: ["Stage 03", "Multi-LLM"],
   },
   {
     id: "decide",
     x: 360,
-    y: 170,
-    w: 120,
-    h: 72,
+    y: 164,
+    w: 122,
+    h: 74,
     label: "Decision",
     sublabel: "Agent Router",
     icon: "M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9",
     accent: 1,
-    delay: 0.28,
-    detail: "Policy graph picks the next action branch using rules plus learned priors.",
-    metrics: ["Branches 2", "Rules 18"],
+    delay: 0.16,
+    detail:
+      "Policy router selects the next action branch using business rules and model outputs.",
+    metrics: ["Stage 04", "Policy Router"],
   },
   {
     id: "execute",
     x: 530,
-    y: 110,
-    w: 120,
-    h: 72,
+    y: 102,
+    w: 122,
+    h: 74,
     label: "Execute",
     sublabel: "API / Workflow",
     icon: "M13 2L3 14h9l-1 10 10-12h-9l1-10z",
     accent: 2,
-    delay: 0.38,
-    detail: "Durable execution with retries, backoff, and circuit breaking on downstream APIs.",
-    metrics: ["Retries 2", "SLA 99.2%"],
+    delay: 0.22,
+    detail:
+      "Durable execution with retries, backoff, and circuit breaking on downstream APIs.",
+    metrics: ["Stage 05", "Durable API"],
   },
   {
     id: "store",
     x: 530,
-    y: 230,
-    w: 120,
-    h: 72,
+    y: 226,
+    w: 122,
+    h: 74,
     label: "Store",
     sublabel: "Vector DB",
     icon: "M12 2C6.5 2 2 4.5 2 7v10c0 2.5 4.5 5 10 5s10-2.5 10-5V7c0-2.5-4.5-5-10-5zM2 12c0 2.5 4.5 5 10 5s10-2.5 10-5",
     accent: 3,
-    delay: 0.42,
-    detail: "Embeddings and metadata land in a versioned index with hot read replicas.",
-    metrics: ["Dim 1536", "Shards 4"],
+    delay: 0.26,
+    detail:
+      "Embeddings, audit logs, and metadata persist in versioned indices for downstream queries.",
+    metrics: ["Stage 06", "Audit Index"],
   },
 ];
 
-/* Connector paths between steps */
 interface Connector {
   path: string;
   delay: number;
@@ -126,43 +130,39 @@ interface Connector {
 }
 
 const CONNECTORS: Connector[] = [
-  // Trigger → splits to Enrich & Analyze
   {
-    path: "M140 206 Q165 206 165 168 Q165 136 190 136",
-    delay: 0.5,
+    path: "M142 201 Q166 201 166 165 Q166 133 190 133",
+    delay: 0.2,
     fromId: "trigger",
     toId: "enrich",
   },
   {
-    path: "M140 206 Q165 206 165 244 Q165 276 190 276",
-    delay: 0.55,
+    path: "M142 201 Q166 201 166 237 Q166 271 190 271",
+    delay: 0.24,
     fromId: "trigger",
     toId: "analyze",
   },
-  // Enrich → Decision
   {
-    path: "M310 136 Q335 136 335 174 Q335 206 360 206",
-    delay: 0.7,
+    path: "M312 133 Q336 133 336 169 Q336 201 360 201",
+    delay: 0.3,
     fromId: "enrich",
     toId: "decide",
   },
-  // Analyze → Decision
   {
-    path: "M310 276 Q335 276 335 238 Q335 206 360 206",
-    delay: 0.75,
+    path: "M312 271 Q336 271 336 235 Q336 201 360 201",
+    delay: 0.34,
     fromId: "analyze",
     toId: "decide",
   },
-  // Decision → splits to Execute & Store
   {
-    path: "M480 206 Q505 206 505 178 Q505 146 530 146",
-    delay: 0.9,
+    path: "M482 201 Q506 201 506 171 Q506 139 530 139",
+    delay: 0.4,
     fromId: "decide",
     toId: "execute",
   },
   {
-    path: "M480 206 Q505 206 505 234 Q505 266 530 266",
-    delay: 0.95,
+    path: "M482 201 Q506 201 506 231 Q506 263 530 263",
+    delay: 0.44,
     fromId: "decide",
     toId: "store",
   },
@@ -174,96 +174,8 @@ function connectorTouchesStep(c: Connector, stepId: string | null): boolean {
 }
 
 const STEP_ORDER_IDS = STEPS.map((s) => s.id);
-
-/** Keep in sync with `<svg viewBox>` so inspector `foreignObject` is not clipped. */
-const SVG_VIEW_Y = 60;
-const SVG_VIEW_H = 348;
-
-/* ------------------------------------------------------------------ */
-/*  HTML inspector (foreignObject)                                      */
-/* ------------------------------------------------------------------ */
-
-function StepInspectorPanel({
-  step,
-  open,
-  onPrev,
-  onNext,
-}: {
-  step: WorkflowStep | null;
-  open: boolean;
-  onPrev: () => void;
-  onNext: () => void;
-}) {
-  if (!step || !open) return null;
-
-  const pad = 8;
-  const foW = 216;
-  const foH = 158;
-  let fx = step.x + step.w / 2 - foW / 2;
-  fx = Math.max(4, Math.min(fx, 680 - foW - 4));
-  const placeBelow = step.y < 195;
-  const minY = SVG_VIEW_Y + 4;
-  const maxY = SVG_VIEW_Y + SVG_VIEW_H - foH - 4;
-  let fy = placeBelow ? step.y + step.h + pad : step.y - foH - pad;
-  if (fy > maxY) fy = step.y - foH - pad;
-  if (fy < minY) fy = step.y + step.h + pad;
-  fy = Math.min(Math.max(fy, minY), maxY);
-
-  return (
-    <foreignObject
-      x={fx}
-      y={fy}
-      width={foW}
-      height={foH}
-      className="overflow-visible pointer-events-auto"
-    >
-      <div
-        className="rounded-xl border border-border bg-bg-card/95 p-3 shadow-[0_12px_40px_rgba(0,0,0,0.08)] backdrop-blur-md touch-manipulation"
-        style={{
-          fontFamily: "var(--font-body)",
-          borderColor: "var(--color-border)",
-        }}
-        onClick={(e) => e.stopPropagation()}
-        onPointerDown={(e) => e.stopPropagation()}
-      >
-        <p className="text-[0.65rem] font-mono uppercase tracking-wider text-accent-1 mb-1.5">
-          Node inspector
-        </p>
-        <p className="text-[0.72rem] leading-snug text-text-secondary mb-2">{step.detail}</p>
-        <div className="flex gap-2 flex-wrap">
-          <span className="text-[0.62rem] font-mono px-2 py-0.5 rounded-md bg-bg-surface border border-border text-text-primary">
-            {step.metrics[0]}
-          </span>
-          <span className="text-[0.62rem] font-mono px-2 py-0.5 rounded-md bg-bg-surface border border-border text-text-primary">
-            {step.metrics[1]}
-          </span>
-        </div>
-        <div className="mt-3 flex gap-2 justify-between">
-          <button
-            type="button"
-            className="flex-1 min-h-[40px] rounded-lg border border-border bg-bg-surface text-[0.7rem] font-semibold uppercase tracking-wide text-text-primary active:bg-bg-card-hover"
-            onClick={(e) => {
-              e.stopPropagation();
-              onPrev();
-            }}
-          >
-            Prev
-          </button>
-          <button
-            type="button"
-            className="flex-1 min-h-[40px] rounded-lg border border-border bg-bg-surface text-[0.7rem] font-semibold uppercase tracking-wide text-text-primary active:bg-bg-card-hover"
-            onClick={(e) => {
-              e.stopPropagation();
-              onNext();
-            }}
-          >
-            Next
-          </button>
-        </div>
-      </div>
-    </foreignObject>
-  );
-}
+const SVG_VIEW_Y = 58;
+const SVG_VIEW_H = 290;
 
 /* ------------------------------------------------------------------ */
 /*  Animated data particle along a path                                */
@@ -278,23 +190,21 @@ function DataParticle({
 }: {
   path: string;
   delay: number;
-  /** Stagger particle speed without randomness (keeps render pure). */
   variant: number;
   reduced: boolean;
   inView: boolean;
 }) {
   if (reduced || !inView) return null;
 
-  const dur = 2.75 + (variant % 6) * 0.12;
-  const begin = 3.5 + delay * 2;
+  const dur = 2.6 + (variant % 6) * 0.14;
+  const begin = 0.8 + delay * 1.6;
 
   return (
     <g style={{ pointerEvents: "none" }}>
-      {/* Main particle */}
       <circle r={3} opacity={0} style={{ fill: "var(--color-accent-1)" }}>
         <animate
           attributeName="opacity"
-          values="0;0.7;0.7;0"
+          values="0;0.85;0.85;0"
           dur={`${dur}s`}
           begin={`${begin}s`}
           repeatCount="indefinite"
@@ -306,11 +216,10 @@ function DataParticle({
           path={path}
         />
       </circle>
-      {/* Trail particle */}
       <circle r={2} opacity={0} style={{ fill: "var(--color-accent-2)" }}>
         <animate
           attributeName="opacity"
-          values="0;0.4;0.4;0"
+          values="0;0.45;0.45;0"
           dur={`${dur}s`}
           begin={`${begin + 0.15}s`}
           repeatCount="indefinite"
@@ -350,26 +259,26 @@ function StepCard({
   onSelect: (id: string) => void;
 }) {
   const accentVar = `var(--color-accent-${step.accent})`;
-  const baseDelay = 1.2 + step.delay;
+  const baseDelay = 0.12 + step.delay;
   const cx = step.x + step.w / 2;
   const cy = step.y + step.h / 2;
   const lift = (isHovered || isSelected) && !reduced;
 
   return (
     <motion.g
-      initial={reduced ? {} : { opacity: 0, y: 15 }}
+      initial={reduced ? {} : { opacity: 0, y: 12 }}
       animate={
         inView
           ? {
-              opacity: isDimmed ? 0.34 : 1,
+              opacity: isDimmed ? 0.36 : 1,
               y: 0,
             }
           : undefined
       }
-      transition={{ duration: 0.55, delay: baseDelay, ease: EXPO_OUT }}
+      transition={{ duration: 0.45, delay: baseDelay, ease: EXPO_OUT }}
     >
       <motion.g
-        animate={{ scale: lift ? 1.04 : 1 }}
+        animate={{ scale: lift ? 1.035 : 1 }}
         transition={{ type: "spring", stiffness: 420, damping: 32 }}
         style={{
           transformOrigin: `${cx}px ${cy}px`,
@@ -377,182 +286,186 @@ function StepCard({
         }}
       >
         <title>
-          {`${step.label}: ${step.sublabel}. Click to pin. Use arrow keys when pinned. Escape clears.`}
+          {`${step.label}: ${step.sublabel}. Select to inspect.`}
         </title>
-      {/* Card shadow */}
-      <rect
-        x={step.x + 1}
-        y={step.y + 2}
-        width={step.w}
-        height={step.h}
-        rx={10}
-        style={{ fill: "var(--color-border)" }}
-        opacity={lift ? 0.45 : 0.3}
-      />
 
-      {/* Card background */}
-      <motion.rect
-        x={step.x}
-        y={step.y}
-        width={step.w}
-        height={step.h}
-        rx={10}
-        animate={{
-          strokeWidth: isSelected ? 2.1 : lift ? 1.75 : 1,
-        }}
-        transition={{ duration: 0.2 }}
-        style={{
-          fill: "var(--color-bg-card)",
-          stroke: isSelected ? accentVar : lift ? accentVar : "var(--color-border)",
-        }}
-      />
-
-      {isSelected && (
+        {/* Shadow */}
         <rect
-          x={step.x - 1.5}
-          y={step.y - 1.5}
-          width={step.w + 3}
-          height={step.h + 3}
+          x={step.x + 1}
+          y={step.y + 3}
+          width={step.w}
+          height={step.h}
           rx={11}
-          fill="none"
-          stroke={accentVar}
-          strokeWidth={0.75}
-          opacity={0.45}
-          style={{ pointerEvents: "none" }}
+          fill="#000000"
+          opacity={lift ? 0.65 : 0.45}
         />
-      )}
 
-      {/* Top accent bar */}
-      <rect
-        x={step.x}
-        y={step.y}
-        width={step.w}
-        height={3}
-        rx={1.5}
-        style={{ fill: accentVar }}
-        opacity={lift ? 1 : 0.6}
-      />
-
-      {/* Icon chip — full-opacity fill; path stroke via style (reliable in SVG) */}
-      <rect
-        x={step.x + 7}
-        y={step.y + 19}
-        width={22}
-        height={22}
-        rx={6}
-        style={{ fill: accentVar }}
-      />
-
-      {/* Icon */}
-      <g transform={`translate(${step.x + 8}, ${step.y + 20}) scale(0.8)`}>
-        <path
-          d={step.icon}
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        {/* Card body */}
+        <motion.rect
+          x={step.x}
+          y={step.y}
+          width={step.w}
+          height={step.h}
+          rx={11}
+          animate={{
+            strokeWidth: isSelected ? 2 : lift ? 1.6 : 1,
+          }}
+          transition={{ duration: 0.2 }}
           style={{
-            stroke: "#ffffff",
-            strokeWidth: 1.75,
+            fill: isSelected ? "#121b2e" : "#0d1321",
+            stroke: isSelected || lift ? accentVar : "rgba(255,255,255,0.12)",
           }}
         />
-      </g>
 
-      {/* Label */}
-      <text
-        x={step.x + 35}
-        y={step.y + 27}
-        style={{
-          fill: "var(--color-text-primary)",
-          fontFamily: "var(--font-display)",
-          fontSize: 10.5,
-          fontWeight: 700,
-        }}
-      >
-        {step.label}
-      </text>
-
-      {/* Sublabel */}
-      <text
-        x={step.x + 35}
-        y={step.y + 40}
-        style={{
-          fill: "var(--color-text-muted)",
-          fontFamily: "var(--font-mono)",
-          fontSize: 7,
-          letterSpacing: "0.02em",
-        }}
-      >
-        {step.sublabel}
-      </text>
-
-      {/* Status indicator */}
-      <motion.g
-        initial={reduced ? {} : { opacity: 0 }}
-        animate={inView ? { opacity: 1 } : undefined}
-        transition={{ duration: 0.4, delay: baseDelay + 0.6 }}
-      >
-        <circle
-          cx={step.x + step.w - 14}
-          cy={step.y + 58}
-          r={3}
-          style={{ fill: accentVar }}
-          opacity={0.2}
-        />
-        {!reduced && (
-          <circle
-            cx={step.x + step.w - 14}
-            cy={step.y + 58}
-            r={3}
-            style={{ fill: accentVar }}
-            opacity={0}
-          >
-            <animate
-              attributeName="r"
-              values="3;6;3"
-              dur="3s"
-              begin={`${3.5 + step.delay}s`}
-              repeatCount="indefinite"
-            />
-            <animate
-              attributeName="opacity"
-              values="0.2;0;0.2"
-              dur="3s"
-              begin={`${3.5 + step.delay}s`}
-              repeatCount="indefinite"
-            />
-          </circle>
+        {isSelected && (
+          <rect
+            x={step.x - 2}
+            y={step.y - 2}
+            width={step.w + 4}
+            height={step.h + 4}
+            rx={13}
+            fill="none"
+            stroke={accentVar}
+            strokeWidth={0.8}
+            opacity={0.45}
+            style={{ pointerEvents: "none" }}
+          />
         )}
+
+        {/* Top luminous hairline */}
+        <rect
+          x={step.x + 1}
+          y={step.y}
+          width={step.w - 2}
+          height={2.5}
+          rx={1.5}
+          style={{ fill: accentVar }}
+          opacity={lift || isSelected ? 1 : 0.65}
+        />
+
+        {/* Icon chip */}
+        <rect
+          x={step.x + 8}
+          y={step.y + 18}
+          width={22}
+          height={22}
+          rx={6}
+          style={{ fill: accentVar }}
+          opacity={0.95}
+        />
+
+        <g transform={`translate(${step.x + 9}, ${step.y + 19}) scale(0.8)`}>
+          <path
+            d={step.icon}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{
+              stroke: "#ffffff",
+              strokeWidth: 1.8,
+            }}
+          />
+        </g>
+
+        {/* Label */}
         <text
-          x={step.x + step.w - 24}
-          y={step.y + 61}
-          textAnchor="end"
+          x={step.x + 36}
+          y={step.y + 27}
           style={{
-            fill: lift ? "var(--color-text-secondary)" : "var(--color-text-muted)",
-            fontFamily: "var(--font-mono)",
-            fontSize: 6.5,
-            fontWeight: lift ? 600 : 400,
+            fill: "var(--color-text-primary)",
+            fontFamily: "var(--font-display)",
+            fontSize: 10.5,
+            fontWeight: 700,
           }}
         >
-          {isSelected ? "Pinned" : "Active"}
+          {step.label}
         </text>
-      </motion.g>
 
-        {/* Hit area — fill none so nothing paints over the icon; still captures events */}
+        {/* Sublabel */}
+        <text
+          x={step.x + 36}
+          y={step.y + 40}
+          style={{
+            fill: "var(--color-text-secondary)",
+            fontFamily: "var(--font-mono)",
+            fontSize: 7.2,
+            letterSpacing: "0.02em",
+          }}
+        >
+          {step.sublabel}
+        </text>
+
+        {/* Status dot */}
+        <g>
+          <circle
+            cx={step.x + step.w - 14}
+            cy={step.y + 59}
+            r={3}
+            style={{ fill: accentVar }}
+            opacity={0.85}
+          />
+          {!reduced && (
+            <circle
+              cx={step.x + step.w - 14}
+              cy={step.y + 59}
+              r={3}
+              style={{ fill: accentVar }}
+              opacity={0}
+            >
+              <animate
+                attributeName="r"
+                values="3;6.5;3"
+                dur="3s"
+                begin={`${1 + step.delay}s`}
+                repeatCount="indefinite"
+              />
+              <animate
+                attributeName="opacity"
+                values="0.35;0;0.35"
+                dur="3s"
+                begin={`${1 + step.delay}s`}
+                repeatCount="indefinite"
+              />
+            </circle>
+          )}
+          <text
+            x={step.x + step.w - 23}
+            y={step.y + 62}
+            textAnchor="end"
+            style={{
+              fill: isSelected ? accentVar : "var(--color-text-muted)",
+              fontFamily: "var(--font-mono)",
+              fontSize: 6.8,
+              fontWeight: isSelected ? 600 : 400,
+            }}
+          >
+            {isSelected ? "Inspecting" : "Ready"}
+          </text>
+        </g>
+
+        {/* Hit area */}
         <rect
           x={step.x}
           y={step.y}
           width={step.w}
           height={step.h}
-          rx={10}
+          rx={11}
           fill="none"
           pointerEvents="all"
           style={{ cursor: "pointer" }}
           role="button"
-          aria-label={`${step.label}, ${step.sublabel}. ${isSelected ? "Pinned." : ""} Click to toggle pin.`}
+          tabIndex={0}
+          aria-label={`${step.label}, ${step.sublabel}. Select to inspect.`}
           onPointerEnter={() => onHoverChange(step.id)}
           onClick={(e) => {
             e.stopPropagation();
             onSelect(step.id);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onSelect(step.id);
+            }
           }}
         />
       </motion.g>
@@ -575,24 +488,22 @@ function ConnectorLine({
   inView: boolean;
   reduced: boolean;
   highlighted: boolean;
-  /** Focus mode: edge not in the active subgraph */
   muted: boolean;
 }) {
-  const baseStroke = "var(--color-border-hover)";
+  const baseStroke = "rgba(148, 163, 184, 0.34)";
   const hiStroke = "var(--color-accent-1)";
-  const baseOpacity = muted ? 0.09 : 0.5;
+  const baseOpacity = muted ? 0.14 : 0.6;
   const hiOpacity = highlighted ? 0.95 : baseOpacity;
 
   return (
     <g style={{ pointerEvents: "none" }}>
-      {/* Glow underlay when highlighted */}
       {highlighted && (
         <path
           d={connector.path}
           stroke={hiStroke}
-          strokeWidth={4}
+          strokeWidth={4.5}
           fill="none"
-          opacity={0.12}
+          opacity={0.16}
           strokeLinecap="round"
         />
       )}
@@ -603,8 +514,18 @@ function ConnectorLine({
         strokeDasharray={200}
         initial={
           reduced
-            ? { strokeDashoffset: 0, opacity: 0.5, stroke: baseStroke, strokeWidth: 1.5 }
-            : { strokeDashoffset: 200, opacity: 0, stroke: baseStroke, strokeWidth: 1.5 }
+            ? {
+                strokeDashoffset: 0,
+                opacity: 0.6,
+                stroke: baseStroke,
+                strokeWidth: 1.5,
+              }
+            : {
+                strokeDashoffset: 200,
+                opacity: 0,
+                stroke: baseStroke,
+                strokeWidth: 1.5,
+              }
         }
         animate={
           inView
@@ -616,9 +537,8 @@ function ConnectorLine({
               }
             : undefined
         }
-        transition={{ duration: 0.8, delay: 1.6 + connector.delay, ease: EXPO_OUT }}
+        transition={{ duration: 0.65, delay: 0.25 + connector.delay, ease: EXPO_OUT }}
       />
-      {/* Flow pulse along highlighted edge */}
       {highlighted && inView && !reduced && (
         <path
           d={connector.path}
@@ -627,7 +547,7 @@ function ConnectorLine({
           strokeWidth={2}
           strokeLinecap="round"
           strokeDasharray="6 14"
-          opacity={0.85}
+          opacity={0.9}
         >
           <animate
             attributeName="stroke-dashoffset"
@@ -643,7 +563,7 @@ function ConnectorLine({
 }
 
 /* ------------------------------------------------------------------ */
-/*  Branch diamond (split point visual)                                */
+/*  Branch diamond                                                     */
 /* ------------------------------------------------------------------ */
 
 function BranchDiamond({
@@ -669,12 +589,12 @@ function BranchDiamond({
       animate={
         inView
           ? {
-              opacity: dimmed ? 0.28 : 1,
+              opacity: dimmed ? 0.3 : 1,
               scale: active && !reduced ? 1.12 : 1,
             }
           : undefined
       }
-      transition={{ duration: 0.4, delay: 1.8 + delay, ease: EXPO_OUT }}
+      transition={{ duration: 0.35, delay: 0.35 + delay, ease: EXPO_OUT }}
       style={{
         pointerEvents: "none",
         transformOrigin: `${cx}px ${cy}px`,
@@ -689,7 +609,7 @@ function BranchDiamond({
         rx={2}
         transform={`rotate(45 ${cx} ${cy})`}
         style={{
-          fill: "var(--color-bg-card)",
+          fill: "#0d1321",
           stroke: "var(--color-accent-1)",
         }}
         strokeWidth={active ? 2 : 1}
@@ -700,21 +620,11 @@ function BranchDiamond({
         cy={cy}
         r={active ? 3 : 2}
         style={{ fill: "var(--color-accent-1)" }}
-        opacity={active ? 0.85 : 0.5}
+        opacity={active ? 0.9 : 0.55}
       />
-      {active && !reduced && (
-        <circle cx={cx} cy={cy} r={6} fill="none" stroke="var(--color-accent-2)" strokeWidth={0.75} opacity={0.4}>
-          <animate attributeName="r" values="4;10;4" dur="1.8s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0.5;0;0.5" dur="1.8s" repeatCount="indefinite" />
-        </circle>
-      )}
     </motion.g>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/*  Scroll-aware wrapper                                               */
-/* ------------------------------------------------------------------ */
 
 function ScrollFade({
   children,
@@ -723,21 +633,19 @@ function ScrollFade({
   children: React.ReactNode;
   scrollProgress: MotionValue<number>;
 }) {
-  /* Never fade to 0: at 0.5 progress the diagram was fully invisible while the
-   hero was still on screen. Keep a readable floor through the full hero exit. */
   const opacity = useTransform(scrollProgress, [0, 0.45, 1], [1, 0.92, 0.84]);
   const scale = useTransform(scrollProgress, [0, 1], [1, 0.96]);
   const y = useTransform(scrollProgress, [0, 1], [0, -12]);
 
   return (
-    <motion.g style={{ opacity, scale, y, transformOrigin: "340px 206px" }}>
+    <motion.g style={{ opacity, scale, y, transformOrigin: "340px 201px" }}>
       {children}
     </motion.g>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/*  Props                                                              */
+/*  Main WorkflowCanvas                                                */
 /* ------------------------------------------------------------------ */
 
 interface WorkflowCanvasProps {
@@ -747,10 +655,6 @@ interface WorkflowCanvasProps {
   scrollProgress?: MotionValue<number>;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Main WorkflowCanvas                                                */
-/* ------------------------------------------------------------------ */
-
 export default function WorkflowCanvas({
   mode,
   inView,
@@ -759,11 +663,9 @@ export default function WorkflowCanvas({
 }: WorkflowCanvasProps) {
   const isScroll = mode === "scroll" && scrollProgress && !reduced;
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  /** Touch / coarse devices: graph focus from hover is unreliable; only pin drives focus. */
+  const [selectedId, setSelectedId] = useState<string>("decide");
   const [hoverGraph, setHoverGraph] = useState(false);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
-  const swipeIgnore = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -773,67 +675,36 @@ export default function WorkflowCanvas({
     return () => mq.removeEventListener("change", apply);
   }, []);
 
-  const focusId = selectedId ?? (hoverGraph ? hoveredId : null);
+  const focusId = hoverGraph && hoveredId ? hoveredId : selectedId;
+  const focusStep = STEPS.find((s) => s.id === focusId) ?? STEPS[0];
+  const focusIdx = STEP_ORDER_IDS.indexOf(focusStep.id);
 
   const onSelectStep = useCallback((id: string) => {
-    setSelectedId((prev) => (prev === id ? null : id));
+    setSelectedId(id);
   }, []);
 
   const goNext = useCallback(() => {
-    setSelectedId((prevSel) => {
-      const current =
-        prevSel ?? (hoverGraph ? hoveredId : null);
-      if (!current) return prevSel;
-      const idx = STEP_ORDER_IDS.indexOf(current);
-      if (idx < 0) return prevSel;
+    setSelectedId((prev) => {
+      const idx = STEP_ORDER_IDS.indexOf(prev);
       return STEPS[(idx + 1) % STEPS.length].id;
     });
-  }, [hoverGraph, hoveredId]);
+  }, []);
 
   const goPrev = useCallback(() => {
-    setSelectedId((prevSel) => {
-      const current =
-        prevSel ?? (hoverGraph ? hoveredId : null);
-      if (!current) return prevSel;
-      const idx = STEP_ORDER_IDS.indexOf(current);
-      if (idx < 0) return prevSel;
+    setSelectedId((prev) => {
+      const idx = STEP_ORDER_IDS.indexOf(prev);
       return STEPS[(idx - 1 + STEPS.length) % STEPS.length].id;
     });
-  }, [hoverGraph, hoveredId]);
-
-  const navFocusId = selectedId ?? (hoverGraph ? hoveredId : null);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setSelectedId(null);
-        setHoveredId(null);
-        return;
-      }
-      if (!navFocusId) return;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-        e.preventDefault();
-        goNext();
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-        e.preventDefault();
-        goPrev();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [navFocusId, goNext, goPrev]);
+  }, []);
 
   const diamondActive = [
-    focusId && ["trigger", "enrich", "analyze"].includes(focusId),
-    focusId && ["enrich", "analyze", "decide"].includes(focusId),
-    focusId && ["decide", "execute", "store"].includes(focusId),
+    ["trigger", "enrich", "analyze"].includes(focusId),
+    ["enrich", "analyze", "decide"].includes(focusId),
+    ["decide", "execute", "store"].includes(focusId),
   ] as const;
-
-  const focusStep = focusId ? STEPS.find((s) => s.id === focusId) ?? null : null;
 
   const content = (
     <>
-      {/* Subtle grid background */}
       <defs>
         <pattern
           id="wf-grid"
@@ -844,58 +715,33 @@ export default function WorkflowCanvas({
           <path
             d="M24 0H0v24"
             fill="none"
-            style={{ stroke: "var(--color-border)" }}
-            strokeWidth={0.3}
-            opacity={0.5}
+            stroke="rgba(148,163,184,0.12)"
+            strokeWidth={0.45}
           />
         </pattern>
       </defs>
-      <motion.rect
+      <rect
         pointerEvents="none"
         x={0}
         y={60}
         width={680}
-        height={300}
-        rx={16}
+        height={284}
+        rx={14}
         fill="url(#wf-grid)"
-        initial={reduced ? {} : { opacity: 0 }}
-        animate={inView ? { opacity: 1 } : undefined}
-        transition={{ duration: 1, delay: 0.8 }}
       />
-
-      {/* Click canvas (behind nodes) to clear focus */}
       <rect
-        x={0}
-        y={60}
-        width={680}
-        height={300}
-        rx={16}
-        fill="transparent"
-        onClick={() => {
-          setSelectedId(null);
-          setHoveredId(null);
-        }}
-        style={{ cursor: "default" }}
-      />
-
-      {/* Canvas border (workspace feel) */}
-      <motion.rect
         pointerEvents="none"
         x={4}
         y={64}
         width={672}
-        height={292}
-        rx={14}
+        height={276}
+        rx={12}
         fill="none"
-        style={{ stroke: "var(--color-border)" }}
-        strokeWidth={0.5}
+        stroke="rgba(148,163,184,0.16)"
+        strokeWidth={0.6}
         strokeDasharray="4 4"
-        initial={reduced ? {} : { opacity: 0 }}
-        animate={inView ? { opacity: 0.4 } : undefined}
-        transition={{ duration: 0.8, delay: 0.9 }}
       />
 
-      {/* Connector lines */}
       {CONNECTORS.map((c, i) => {
         const hi = connectorTouchesStep(c, focusId);
         return (
@@ -905,41 +751,39 @@ export default function WorkflowCanvas({
             inView={inView}
             reduced={reduced}
             highlighted={hi}
-            muted={!!focusId && !hi}
+            muted={!hi}
           />
         );
       })}
 
-      {/* Branch point diamonds */}
       <BranchDiamond
-        cx={155}
-        cy={206}
+        cx={156}
+        cy={201}
         delay={0}
         inView={inView}
         reduced={reduced}
-        active={!!diamondActive[0]}
-        dimmed={!!focusId && !diamondActive[0]}
+        active={diamondActive[0]}
+        dimmed={!diamondActive[0]}
       />
       <BranchDiamond
-        cx={345}
-        cy={206}
-        delay={0.25}
+        cx={346}
+        cy={201}
+        delay={0.1}
         inView={inView}
         reduced={reduced}
-        active={!!diamondActive[1]}
-        dimmed={!!focusId && !diamondActive[1]}
+        active={diamondActive[1]}
+        dimmed={!diamondActive[1]}
       />
       <BranchDiamond
-        cx={515}
-        cy={206}
-        delay={0.45}
+        cx={516}
+        cy={201}
+        delay={0.2}
         inView={inView}
         reduced={reduced}
-        active={!!diamondActive[2]}
-        dimmed={!!focusId && !diamondActive[2]}
+        active={diamondActive[2]}
+        dimmed={!diamondActive[2]}
       />
 
-      {/* Data flow particles */}
       {CONNECTORS.map((c, i) => (
         <DataParticle
           key={`particle-${i}`}
@@ -951,7 +795,6 @@ export default function WorkflowCanvas({
         />
       ))}
 
-      {/* Step cards */}
       {STEPS.map((step) => (
         <StepCard
           key={step.id}
@@ -959,135 +802,142 @@ export default function WorkflowCanvas({
           inView={inView}
           reduced={reduced}
           isHovered={hoveredId === step.id}
-          isSelected={selectedId === step.id}
-          isDimmed={!!focusId && focusId !== step.id}
+          isSelected={focusId === step.id}
+          isDimmed={false}
           onHoverChange={setHoveredId}
           onSelect={onSelectStep}
         />
       ))}
 
-      <StepInspectorPanel
-        step={focusStep}
-        open={!!focusId && inView}
-        onPrev={goPrev}
-        onNext={goNext}
-      />
-
-      {/* "Live" badge top-left */}
-      <motion.g
-        style={{ pointerEvents: "none" }}
-        initial={reduced ? {} : { opacity: 0 }}
-        animate={inView ? { opacity: 1 } : undefined}
-        transition={{ duration: 0.5, delay: 3.0 }}
-      >
+      {/* Top status bar inside SVG */}
+      <g style={{ pointerEvents: "none" }}>
         <rect
-          x={16}
-          y={76}
-          width={60}
+          x={14}
+          y={72}
+          width={58}
           height={20}
           rx={10}
-          style={{ fill: "var(--color-accent-2)" }}
-          opacity={0.1}
+          fill="rgba(48, 209, 88, 0.14)"
+          stroke="rgba(48, 209, 88, 0.35)"
+          strokeWidth={0.7}
         />
-        {!reduced && (
-          <circle cx={30} cy={86} r={3} style={{ fill: "var(--color-accent-2)" }}>
+        <circle cx={27} cy={82} r={3} style={{ fill: "var(--color-accent-2)" }}>
+          {!reduced && (
             <animate
               attributeName="opacity"
-              values="0.3;1;0.3"
+              values="0.35;1;0.35"
               dur="2s"
               repeatCount="indefinite"
             />
-          </circle>
-        )}
-        {reduced && (
-          <circle cx={30} cy={86} r={3} style={{ fill: "var(--color-accent-2)" }} opacity={0.6} />
-        )}
+          )}
+        </circle>
         <text
-          x={40}
-          y={90}
+          x={36}
+          y={85.5}
           style={{
             fill: "var(--color-accent-2)",
             fontFamily: "var(--font-mono)",
-            fontSize: 8,
-            fontWeight: 500,
-            letterSpacing: "0.06em",
+            fontSize: 7.5,
+            fontWeight: 600,
+            letterSpacing: "0.08em",
           }}
         >
           LIVE
         </text>
-      </motion.g>
-
-      {/* Step counter top-right */}
-      <motion.g
-        style={{ pointerEvents: "none" }}
-        initial={reduced ? {} : { opacity: 0 }}
-        animate={inView ? { opacity: 1 } : undefined}
-        transition={{ duration: 0.5, delay: 3.2 }}
-      >
         <text
-          x={660}
-          y={90}
+          x={664}
+          y={85.5}
           textAnchor="end"
           style={{
             fill: "var(--color-text-muted)",
             fontFamily: "var(--font-mono)",
-            fontSize: 8,
-            letterSpacing: "0.04em",
+            fontSize: 7.8,
+            letterSpacing: "0.05em",
           }}
         >
-          {hoverGraph
-            ? "6 steps · hover or pin · keys"
-            : "6 steps · tap pin · swipe · prev/next"}
+          6-STAGE ORCHESTRATION PIPELINE
         </text>
-      </motion.g>
+      </g>
     </>
   );
 
   const onSwipeTouchStart = (e: TouchEvent) => {
-    if (!selectedId || !inView) return;
-    const el = e.target as HTMLElement | null;
-    swipeIgnore.current = !!(el?.closest?.("button"));
-    if (swipeIgnore.current) return;
     const t = e.touches[0];
     swipeStart.current = { x: t.clientX, y: t.clientY };
   };
 
   const onSwipeTouchEnd = (e: TouchEvent) => {
-    if (swipeIgnore.current) {
-      swipeIgnore.current = false;
-      return;
-    }
-    const swipeFocus = selectedId ?? (hoverGraph ? hoveredId : null);
-    if (!swipeFocus || !swipeStart.current) return;
+    if (!swipeStart.current) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - swipeStart.current.x;
     const dy = t.clientY - swipeStart.current.y;
     swipeStart.current = null;
-    if (Math.abs(dx) < 56 || Math.abs(dx) <= Math.abs(dy)) return;
+    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return;
     if (dx < 0) goNext();
     else goPrev();
   };
 
   return (
-    <svg
-      viewBox={`-10 ${SVG_VIEW_Y} 700 ${SVG_VIEW_H}`}
-      fill="none"
-      role="img"
-      aria-label={
-        hoverGraph
-          ? "Interactive workflow diagram. Hover or pin a node to inspect. Use Prev and Next, arrow keys when a node is focused, or swipe horizontally when pinned. Escape clears."
-          : "Interactive workflow diagram. Tap a node to pin and inspect. Use Prev and Next or swipe horizontally on the diagram when pinned. Tap empty area to clear."
-      }
-      className="w-full max-w-full mx-auto select-none touch-manipulation"
-      onPointerLeave={() => hoverGraph && setHoveredId(null)}
-      onTouchStartCapture={onSwipeTouchStart}
-      onTouchEndCapture={onSwipeTouchEnd}
-    >
-      {isScroll ? (
-        <ScrollFade scrollProgress={scrollProgress}>{content}</ScrollFade>
-      ) : (
-        content
-      )}
-    </svg>
+    <div className="space-y-3">
+      <svg
+        viewBox={`-6 ${SVG_VIEW_Y} 692 ${SVG_VIEW_H}`}
+        fill="none"
+        role="img"
+        aria-label="Interactive 6-step AI workflow architecture diagram. Select any node to inspect its function."
+        className="w-full max-w-full mx-auto select-none touch-manipulation"
+        onPointerLeave={() => hoverGraph && setHoveredId(null)}
+        onTouchStartCapture={onSwipeTouchStart}
+        onTouchEndCapture={onSwipeTouchEnd}
+      >
+        {isScroll ? (
+          <ScrollFade scrollProgress={scrollProgress}>{content}</ScrollFade>
+        ) : (
+          content
+        )}
+      </svg>
+
+      {/* Responsive native HTML Node Inspector Bar — crisp at every viewport width */}
+      <div className="rounded-2xl border border-white/10 bg-[#070b14]/90 px-4 py-3.5 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center rounded-md border border-accent-1/30 bg-accent-1/10 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-accent-1">
+              {focusStep.metrics[0]}
+            </span>
+            <span className="font-display text-sm font-semibold text-text-primary">
+              {focusStep.label}
+            </span>
+            <span className="font-mono text-[0.7rem] text-text-muted">
+              · {focusStep.sublabel}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <span className="font-mono text-[0.68rem] text-text-muted mr-1">
+              {String(focusIdx + 1).padStart(2, "0")}/{String(STEPS.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous workflow stage"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-text-secondary transition-colors hover:border-white/25 hover:text-text-primary"
+            >
+              &larr;
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next workflow stage"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-text-secondary transition-colors hover:border-white/25 hover:text-text-primary"
+            >
+              &rarr;
+            </button>
+          </div>
+        </div>
+
+        <p className="text-[0.84rem] leading-relaxed text-text-secondary">
+          {focusStep.detail}
+        </p>
+      </div>
+    </div>
   );
 }

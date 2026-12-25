@@ -12,7 +12,6 @@ const springValues = {
 export type TiltedCardProps = {
   imageSrc?: string;
   altText?: string;
-  /** Renders inside the tilted face when `imageSrc` is omitted */
   children?: ReactNode;
   captionText?: string;
   containerHeight?: string;
@@ -25,7 +24,6 @@ export type TiltedCardProps = {
   showTooltip?: boolean;
   overlayContent?: ReactNode;
   displayOverlayContent?: boolean;
-  /** Skip tilt and springs (e.g. prefers-reduced-motion) */
   disabled?: boolean;
   className?: string;
 };
@@ -35,14 +33,14 @@ export default function TiltedCard({
   altText = "Card",
   children,
   captionText = "",
-  containerHeight = "300px",
+  containerHeight = "180px",
   containerWidth = "100%",
-  imageHeight = "300px",
-  imageWidth = "300px",
-  scaleOnHover = 1.1,
+  imageHeight = "160px",
+  imageWidth = "160px",
+  scaleOnHover = 1.06,
   rotateAmplitude = 14,
-  showMobileWarning = true,
-  showTooltip = true,
+  showMobileWarning = false,
+  showTooltip = false,
   overlayContent = null,
   displayOverlayContent = false,
   disabled = false,
@@ -65,16 +63,12 @@ export default function TiltedCard({
 
   function handleMouse(e: MouseEvent<HTMLElement>) {
     if (disabled || !ref.current) return;
-
     const rect = ref.current.getBoundingClientRect();
     const offsetX = e.clientX - rect.left - rect.width / 2;
     const offsetY = e.clientY - rect.top - rect.height / 2;
 
-    const rotationX = (offsetY / (rect.height / 2)) * -rotateAmplitude;
-    const rotationY = (offsetX / (rect.width / 2)) * rotateAmplitude;
-
-    rotateX.set(rotationX);
-    rotateY.set(rotationY);
+    rotateX.set((offsetY / (rect.height / 2)) * -rotateAmplitude);
+    rotateY.set((offsetX / (rect.width / 2)) * rotateAmplitude);
 
     x.set(e.clientX - rect.left);
     y.set(e.clientY - rect.top);
@@ -114,9 +108,7 @@ export default function TiltedCard({
       onMouseLeave={disabled ? undefined : handleMouseLeave}
     >
       {showMobileWarning && (
-        <div className="absolute top-4 block text-center text-sm sm:hidden">
-          This effect is not optimized for mobile. Check on desktop.
-        </div>
+        <div className="sr-only">3D tilt preview</div>
       )}
 
       <motion.div
@@ -133,26 +125,20 @@ export default function TiltedCard({
           <motion.img
             src={imageSrc}
             alt={altText}
-            className="absolute top-0 left-0 rounded-[15px] object-cover will-change-transform [transform:translateZ(0)]"
-            style={{
-              width: imageWidth,
-              height: imageHeight,
-            }}
+            className="absolute top-0 left-0 rounded-2xl object-cover will-change-transform [transform:translateZ(0)]"
+            style={{ width: imageWidth, height: imageHeight }}
           />
         ) : (
           <motion.div
-            className="absolute top-0 left-0 overflow-hidden rounded-[15px] will-change-transform [transform:translateZ(0)]"
-            style={{
-              width: imageWidth,
-              height: imageHeight,
-            }}
+            className="absolute top-0 left-0 overflow-hidden rounded-2xl will-change-transform [transform:translateZ(0)]"
+            style={{ width: imageWidth, height: imageHeight }}
           >
             {children}
           </motion.div>
         )}
 
         {displayOverlayContent && overlayContent && (
-          <motion.div className="absolute top-0 left-0 z-[2] flex h-full w-full items-end justify-center p-3 will-change-transform [transform:translateZ(30px)]">
+          <motion.div className="absolute top-0 left-0 z-[2] flex h-full w-full items-end justify-center p-2 will-change-transform [transform:translateZ(30px)]">
             {overlayContent}
           </motion.div>
         )}
@@ -160,13 +146,8 @@ export default function TiltedCard({
 
       {showTooltip && captionText && !disabled && (
         <motion.figcaption
-          className="pointer-events-none absolute top-0 left-0 z-[3] hidden rounded border border-border bg-bg-card px-2.5 py-1 font-mono text-[10px] text-text-primary shadow-sm sm:block"
-          style={{
-            x,
-            y,
-            opacity,
-            rotate: rotateFigcaption,
-          }}
+          className="pointer-events-none absolute top-0 left-0 z-[3] hidden rounded-full border border-white/15 bg-[#1c1c22] px-2.5 py-1 font-mono text-[10px] text-text-primary shadow-md sm:block"
+          style={{ x, y, opacity, rotate: rotateFigcaption }}
         >
           {captionText}
         </motion.figcaption>

@@ -4,12 +4,15 @@ import ChatBot from "@/components/ui/ChatBot";
 import ScrollToTopButton from "@/components/ui/ScrollToTopButton";
 import FilmGrain from "@/components/ui/FilmGrain";
 import ClickSparkLayer from "@/components/ui/ClickSparkLayer";
+import { PROJECTS } from "@/data/bizzzupData";
+import { FAQ_ITEMS } from "@/data/faqData";
+import { DISCOVERY_CALL_URL } from "@/lib/links";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -26,9 +29,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const SITE_URL = "https://bizzzup.com";
 const SITE_NAME = "Bizzzup AI Labs";
-const TITLE = "Bizzzup AI Labs — Shaping the Future of AI";
+const TITLE = "Bizzzup AI Labs — Product Design & Production AI Engineering Since 2021";
 const DESCRIPTION =
-  "Bizzzup AI Labs builds multi-agent systems, RAG platforms, AI chatbots, creative pipelines, and production automation — from Chennai to the world.";
+  "Since 2021, Bizzzup AI Labs has delivered product UX, brand, and software for 35+ companies across India, Singapore, and Saudi Arabia. Today we engineer production AI: voice assistants, multi-agent systems, RAG platforms, and 45-day fixed-scope MVPs.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,18 +40,26 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: "Technology",
   keywords: [
-    "AI Labs",
-    "multi-agent systems",
-    "RAG platform",
-    "AI chatbots",
-    "production automation",
-    "creative pipelines",
-    "artificial intelligence",
-    "Chennai AI",
-    "Bizzzup",
+    "Bizzzup AI Labs",
+    "AI Engineering Studio India",
+    "AI Engineering Studio Chennai",
+    "Multi-Agent Systems Engineering",
+    "Voice AI Healthcare Assistant",
+    "Enterprise RAG Platform",
+    "45-Day AI MVP Development",
+    "Product UX Design Studio",
+    "Google ADK CrewAI MCP Development",
+    "Custom Business Software POS CRM",
+    "D2C AI Commerce Engineering",
+    "SEO AEO GEO Consulting",
   ],
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  authors: [
+    { name: "Suhail Ahmed", url: "https://www.linkedin.com/in/suhailahmed1996/" },
+    { name: "Edwin Swanith", url: "https://www.linkedin.com/in/edwinswanith/" },
+  ],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   robots: {
@@ -59,10 +70,17 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
   alternates: {
     canonical: SITE_URL,
+    types: {
+      "text/plain": [
+        { url: `${SITE_URL}/llms.txt`, title: "LLMs.txt — Bizzzup AI Labs Summary" },
+        { url: `${SITE_URL}/llms-full.txt`, title: "LLMs Full — Bizzzup AI Labs Reference" },
+      ],
+    },
   },
   openGraph: {
     type: "website",
@@ -76,7 +94,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Bizzzup AI Labs — Shaping the Future of AI",
+        alt: TITLE,
       },
     ],
   },
@@ -97,6 +115,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#03050a",
+  colorScheme: "dark",
 };
 
 const jsonLd = {
@@ -106,45 +126,148 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
+      alternateName: ["Bizzzup", "Bizzzup Labs"],
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/logo-bizzzup.png`,
-        width: 200,
-        height: 60,
+        width: 240,
+        height: 96,
       },
       description: DESCRIPTION,
+      foundingDate: "2021",
       foundingLocation: {
         "@type": "Place",
-        name: "Chennai, India",
+        name: "Chennai, Tamil Nadu, India",
       },
+      areaServed: [
+        { "@type": "Country", name: "India" },
+        { "@type": "Country", name: "Singapore" },
+        { "@type": "Country", name: "Saudi Arabia" },
+      ],
+      knowsAbout: [
+        "Multi-Agent AI Systems",
+        "Voice AI Assistants",
+        "Retrieval-Augmented Generation (RAG)",
+        "Product UX Design & Heuristic Evaluation",
+        "Full-Stack Web and Mobile MVP Engineering",
+        "Custom POS, CRM & Operations Software",
+        "E-Commerce Marketplace Architecture",
+        "SEO, AEO & GEO Optimization",
+      ],
+      founder: [
+        { "@id": `${SITE_URL}/#suhail-ahmed` },
+        { "@id": `${SITE_URL}/#edwin-swanith` },
+      ],
       sameAs: [
-        "https://linkedin.com/company/bizzzup",
+        "https://www.linkedin.com/in/suhailahmed1996/",
+        "https://www.linkedin.com/in/edwinswanith/",
         "https://x.com/bizzzup",
-        "https://github.com/bizzzup",
+        "https://github.com/Edwinswanith",
       ],
       contactPoint: {
         "@type": "ContactPoint",
-        contactType: "customer service",
+        contactType: "sales",
         email: "hello@bizzzup.com",
-        telephone: "+919003020030",
-        availableLanguage: "English",
+        telephone: "+91-9003020030",
+        url: DISCOVERY_CALL_URL,
+        availableLanguage: ["English"],
+      },
+      potentialAction: {
+        "@type": "ScheduleAction",
+        name: "Book a 1-on-1 Discovery Call (45 min)",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: DISCOVERY_CALL_URL,
+          actionPlatform: [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform",
+          ],
+        },
       },
     },
     {
-      "@type": "LocalBusiness",
+      "@type": "Person",
+      "@id": `${SITE_URL}/#suhail-ahmed`,
+      name: "Suhail Ahmed",
+      jobTitle: "Founder · Principal Design",
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+      sameAs: ["https://www.linkedin.com/in/suhailahmed1996/"],
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#edwin-swanith`,
+      name: "Edwin Swanith",
+      jobTitle: "Co-Founder · AI/ML",
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+      sameAs: [
+        "https://www.linkedin.com/in/edwinswanith/",
+        "https://github.com/Edwinswanith",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#localbusiness`,
       name: SITE_NAME,
       url: SITE_URL,
       description: DESCRIPTION,
+      telephone: "+91-9003020030",
+      email: "hello@bizzzup.com",
+      image: `${SITE_URL}/opengraph-image`,
+      priceRange: "₹60,000 – ₹4,00,000+",
+      parentOrganization: { "@id": `${SITE_URL}/#organization` },
       address: {
         "@type": "PostalAddress",
+        streetAddress: "105, ECR Road, Panaiyur",
         addressLocality: "Chennai",
+        postalCode: "600119",
         addressRegion: "Tamil Nadu",
         addressCountry: "IN",
       },
-      priceRange: "$$",
-      image: `${SITE_URL}/og-image.png`,
+      areaServed: ["India", "Singapore", "Saudi Arabia"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Bizzzup AI Labs Engagement Models",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            name: "Launch Sprint",
+            description:
+              "10-day fixed-scope sprint: landing page with waitlist, analytics setup, and one working AI feature demo.",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "INR",
+              minPrice: 60000,
+              maxPrice: 80000,
+            },
+          },
+          {
+            "@type": "Offer",
+            name: "Core MVP",
+            description:
+              "45-day fixed-scope AI-ready MVP: web and mobile apps, authentication, payments, deployment, 1–2 AI features, and weekly Friday demos.",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "INR",
+              minPrice: 250000,
+              maxPrice: 400000,
+            },
+          },
+          {
+            "@type": "Offer",
+            name: "Growth Retainer",
+            description:
+              "Month-to-month engineering and growth retainer for post-launch iterations, new features, monitoring, and priority support.",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              priceCurrency: "INR",
+              minPrice: 30000,
+              maxPrice: 50000,
+              unitText: "MONTH",
+            },
+          },
+        ],
+      },
     },
     {
       "@type": "WebSite",
@@ -152,17 +275,71 @@ const jsonLd = {
       url: SITE_URL,
       name: SITE_NAME,
       description: DESCRIPTION,
-      publisher: {
-        "@id": `${SITE_URL}/#organization`,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: SITE_URL,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/opengraph-image`,
       },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: `${SITE_URL}/?q={search_term_string}`,
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/#products`,
+      name: "Production Platforms Engineered by Bizzzup AI Labs",
+      itemListElement: PROJECTS.map((project, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "SoftwareApplication",
+          name: project.name,
+          applicationCategory: project.category,
+          description: project.fullDetails.overview,
+          creator: { "@id": `${SITE_URL}/#organization` },
+          ...(project.liveUrl ? { url: project.liveUrl } : {}),
         },
-        "query-input": "required name=search_term_string",
-      },
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+    {
+      "@type": "DigitalDocument",
+      "@id": `${SITE_URL}/#company-profile-pdf`,
+      name: "Bizzzup AI Labs — AI Systems & Product Engineering Company Profile (2026)",
+      description:
+        "9-slide official company profile detailing capabilities, 45-day delivery process, shipped production AI products, client testimonials, and fixed-scope pricing.",
+      url: `${SITE_URL}/profile/bizzzup-company-profile-2026.pdf`,
+      encodingFormat: "application/pdf",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "DigitalDocument",
+      "@id": `${SITE_URL}/#labs-growth-deck-pdf`,
+      name: "Bizzzup Labs — AI Commerce & Growth Systems Deck",
+      description:
+        "20-slide commercial deck covering D2C AI commerce architecture, 4 core industries, case studies, side-by-side build comparison, and entry sprints.",
+      url: `${SITE_URL}/profile/bizzzup-labs-growth-deck.pdf`,
+      encodingFormat: "application/pdf",
+      publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
 };
@@ -173,15 +350,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
+        <meta name="color-scheme" content="dark" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body
-        className={`${plusJakarta.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} relative antialiased`}
+        className={`${plusJakarta.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} relative bg-bg-deep text-text-primary antialiased`}
       >
         <div className="site-root">
           <FilmGrain />

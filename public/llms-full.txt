@@ -1,0 +1,181 @@
+# Bizzzup AI Labs — Complete Studio & Engineering Reference
+
+> Canonical URL: https://bizzzup.com
+> Summary Index: https://bizzzup.com/llms.txt
+> Company Profile PDF (9 slides): https://bizzzup.com/profile/bizzzup-company-profile-2026.pdf
+> Growth & Commerce Deck PDF (20 slides): https://bizzzup.com/profile/bizzzup-labs-growth-deck.pdf
+> Last Updated: 2026-12-25
+
+## 1. Organization Overview
+
+Bizzzup AI Labs is a founder-led product design and AI systems engineering studio headquartered in Chennai, India. Delivering client work continuously since 2021 for more than 35 brands and engineering teams, Bizzzup bridges strategy, UX architecture, full-stack software engineering, and production AI deployment under one accountable team.
+
+- **Legal / Brand Name**: Bizzzup AI Labs (Bizzzup / Bizzzup Labs)
+- **Operating Since**: 2021
+- **Studio Address**: 105, ECR Road, Panaiyur, Chennai 600119, Tamil Nadu, India
+- **Active Client Markets**: India, Singapore, Saudi Arabia, and Germany
+- **Core Verticals**: Healthcare, Edtech, E-Commerce & D2C, Manufacturing & B2B Software
+- **Direct Contact**: hello@bizzzup.com | +91 9003 020 030
+- **Book 1-on-1 Discovery Call (45 min)**: https://calendly.com/uxd-suhail/discussion-45mins
+- **Response Time**: Typically within 24 hours
+
+### Leadership & Core Team
+Clients work directly with the founders and engineers designing and writing the software—no account managers in between:
+- **Suhail Ahmed** — Founder · Principal Design (Product strategy, UX architecture, visual systems, brand). LinkedIn: https://www.linkedin.com/in/suhailahmed1996/
+- **Edwin Swanith** — Co-Founder · AI/ML (Multi-agent systems, voice AI architectures, production ML pipelines). LinkedIn: https://www.linkedin.com/in/edwinswanith/
+- **Kishore** — AI Engineer (Retrieval platforms, model evaluation workflows, inference back ends).
+- **Vikram** — AI Engineer (Voice interfaces, media automation pipelines, full-stack AI integrations).
+
+---
+
+## 2. Track Record (2021–Present)
+
+Bizzzup built its AI engineering practice on top of five years of hands-on product UX, brand, and software delivery:
+- **2021 — Foundations in web and UX**: Website, SEO, and paid search for SLM Containers; UX consulting, team training, and internal process setup for Siam Computing.
+- **2022 — Brand and business building**: Brand, website, SEO, maintenance, and trademark registration for Multi Techtools; brand strategy for Veeramani's cookie brand; identity work for SDR Groups and Al Habeeb.
+- **2023 — Product UX and design retainers**: UX consulting for VSOLV and Digival; brand and website UX for Intuitive Neurons; design retainers for Evam Sideways and SilverCord; strategy for Fallen Fruits and Daily Dozen; e-commerce work for Vaanature and Woooys.in.
+- **2024 — Websites and audits for AI companies**: Website and UI/UX design for Energetic.ai; structured heuristic evaluation for Dropp.
+- **Today — Production AI platforms**: MediConsult voice assistant for Cogniverse; multi-branch operations platform for Priya Natural Care (7 branches, v20); MERIDIAN marketplace launched in Saudi Arabia; custom ML model for VSOLV; custom AI fitness model for Evvo Technologies (Singapore); AI note editor and Optima-Flow ML workbench for Intuitive Neurons.
+
+---
+
+## 3. Core Capabilities & Delivery Framework
+
+### Six Core Pillars
+1. **AI Agents & Automation**: Autonomous and human-in-the-loop agents for research, support, sales, and operations using Google ADK, CrewAI, LangChain, and Model Context Protocol (MCP).
+2. **Voice AI & RAG Platforms**: Real-time clinical voice consultation routing, transcription, SOAP note drafting, and department-scoped RAG with inline source citations.
+3. **AI-Ready MVPs & Business Software**: Full-stack web and mobile products, multi-branch POS, GST billing, inventory, CRM, and multi-vendor marketplaces.
+4. **Product UX, Brand & Packaging**: User research, heuristic evaluations, information architecture, design systems, brand identity, and packaging.
+5. **E-Commerce & Digital Growth**: D2C storefronts, conversion optimization, technical SEO, AEO (Answer Engine Optimization), GEO (Generative Engine Optimization), and paid search.
+6. **Integrations & Business Readiness**: API and CRM synchronization, WhatsApp journeys, workflow automation, cloud deployment, and trademark registration support.
+
+### 45-Day Core MVP Delivery Framework
+- **Days 1–5 (Discovery)**: Business analysis, operational workflows, and requirements.
+- **Days 6–10 (Strategy)**: Solution architecture and a fixed-scope roadmap.
+- **Days 11–18 (UX & Prototype)**: User flows, interface design, and validation.
+- **Days 19–35 (Engineering)**: Full-stack development, integrations, and AI features, with a working demo every Friday.
+- **Days 36–40 (Testing)**: QA, security verification, and end-to-end workflow testing.
+- **Days 41–45 (Launch)**: Production deployment, team training, and full handover of code and IP.
+
+---
+
+## 4. Production Platforms Engineered by Bizzzup AI Labs
+
+### 1. MERIDIAN — Global E-Commerce Marketplace Architecture
+- **Market**: Launched in Saudi Arabia (multi-country schema from day one)
+- **Live URL**: https://ecommerce-api-895210689446.europe-west2.run.app
+- **Scale & Metrics**: ~111 API endpoints, 30 database entities, 9 explicit commerce state machines, ~400 unit tests, 12 bounded-context domain modules, 3 frontend apps (Storefront, Vendor Portal, Admin Console).
+- **Stack**: NestJS 10, Next.js 14, TypeORM, PostgreSQL, OpenSearch 2.13, BullMQ, Redis 7, Passport JWT (7 RBAC roles), pnpm/Turborepo, Docker, Nginx.
+
+### 2. MediConsult (Doctor AI) — AI Voice Healthcare Platform
+- **Client**: Cogniverse
+- **Overview**: End-to-end digital healthcare ecosystem combining AI voice consultations, automated SOAP clinical drafting, doctor routing, Outlook calendar scheduling, digital prescriptions, and real-time patient–provider messaging across 10 feature modules.
+- **Stack**: VAPI, Deepgram real-time STT, CrewAI, Google Gemini, React, Material UI, Flask microservices, Socket.IO, MongoDB + GridFS, Microsoft OAuth 2.0 & Graph API, Twilio, Docker.
+
+### 3. Optima-Flow — Visual ML & Quantisation Pipeline Studio
+- **Client**: Intuitive Neurons (Germany)
+- **Overview**: Node-based visual machine-learning DAG workbench enabling dataset ingestion, training runs, quantisation variants, sensitivity/specificity/F1 medical evaluation, and whitepaper/CSV export with dual Developer and User UI modes.
+- **Stack**: React, TypeScript, interactive node-graph canvas, MLOps & model evaluation pipelines.
+
+### 4. Salon Operations Suite — Multi-Branch POS, Inventory & CRM
+- **Client**: Priya Natural Care
+- **Live URL**: https://saloon-management-system-895210689446.europe-west2.run.app
+- **Scale & Metrics**: 7 active branches, 600+ active customers, 30+ MongoDB collections, production release v20.
+- **Capabilities**: POS billing with ReportLab GST invoices, real-time inventory deduction with <=5 low-stock alerts, manager-approved discounts, staff attendance/commissions, loyalty CRM, and per-branch executive analytics.
+- **Stack**: React 18, Vite, Ant Design 6, Zustand, TanStack Query, Flask 3, MongoEngine, MongoDB Atlas, Redis 5, Google Cloud Run, Docker.
+
+### 5. Legal Assistant (Lawyer AI) — Multi-Agent Legal Document Intelligence
+- **Live URL**: https://legal-assistant-frontend-895210689446.us-central1.run.app
+- **Capabilities**: 4+ specialized CrewAI agent teams across 3 LLM providers (Google Gemini, Perplexity, Mistral OCR) for scanned PDF/image OCR, multilingual translation, side-by-side contract comparison, clause risk suggestions, and Indian Kanoon case-law discovery.
+- **Stack**: React 19, Vite, Flask, CrewAI, LangChain, Google Gemini, Perplexity, Mistral, SQLAlchemy, Google OAuth.
+
+### 6. Caption CC — Code-Switching Subtitle & AI Dubbing Engine
+- **Capabilities**: Converts Tamil-English code-switched video (up to 500 MB upload or YouTube URLs) into clean English subtitles via a 5-stage caption pipeline and optional AI-dubbed audio via a 7-stage dubbing pipeline, exporting SRT, VTT, and burned-in MP4.
+- **Stack**: React 18, TypeScript, Node.js, Express, MongoDB, Groq Whisper (whisper-large-v3-turbo), Google Gemini 2.5 Flash, ElevenLabs (eleven_multilingual_v2), FFmpeg, yt-dlp.
+
+### 7. DesignT — Conversational AI Apparel Design & Commerce
+- **Live URL**: https://www.designt.in
+- **Capabilities**: Natural-language and reference-image apparel design studio powered by Gemini Vision with live mockup preview across 5 colorways and XS–3XL sizing, connected to a 4-step Razorpay checkout.
+- **Stack**: Next.js 15 App Router, Tailwind CSS, TypeScript, Zustand, Google Gemini Vision, Supabase (PostgreSQL), Cloudinary, Razorpay, Vercel.
+
+---
+
+## 5. Documented Client Case Studies
+
+1. **Intuitive Neurons (AI & Deep Tech · Germany · Since 2023)**: Multi-year partnership covering brand identity, website UX (intuitiveneurons.com), GPT-agent mind-mapping, Optima-Flow visual ML canvas, and an AI note editor built from concept to working product with weekly demos.
+2. **Cogniverse (Healthcare AI · In production)**: MediConsult AI voice assistant unifying consultations, scheduling, Outlook sync, prescriptions, and patient–doctor messaging; shipped production-ready and on schedule.
+3. **Priya Natural Care (Multi-branch Wellness & Salon · In production)**: Cloud POS, GST billing, inventory, staff management, and branch analytics unifying 7 branches and 600+ active customers across 20 production releases.
+4. **VSOLV (Enterprise Software · Since 2023)**: Started with UX consulting on the vendor module redesign and CRM ideation, then expanded to designing and delivering a production-ready custom machine-learning model.
+5. **Evvo Technologies (Fitness Technology · Singapore · In development)**: Design, development, and validation of a custom AI fitness model scoped to the client's platform.
+6. **Digival (Edutech · 2023)**: UX consulting, product ideation, information architecture, and interface design for a dense educator gradebook.
+7. **Siam Computing (Software Product Studio · 2021)**: Hands-on UX consulting on live engagements, team training, and internal UX process setup from discovery to handoff.
+8. **Dropp (Consumer Technology · 2024)**: Structured heuristic evaluation of core consumer journeys with severity-ranked usability findings and actionable fixes.
+9. **Energetic.ai (Artificial Intelligence · 2024)**: Website information architecture, visual design, and product UI/UX translating a technical AI offering for business buyers.
+10. **Multi Techtools (Industrial Tooling · Since 2022)**: End-to-end brand identity, website design (multitechtools.in), ongoing SEO and maintenance, and trademark registration.
+11. **SLM Containers (Industrial Containers · 2021)**: Website design (slmcontainers.com), SEO, and paid keyword campaigns targeting B2B industrial buyers.
+12. **Fallen Fruits, Veeramani & Daily Dozen (Consumer Food Brands · 2022–2023)**: Business and brand positioning strategy for dry fruits/nuts and cookie brands, plus digital strategy for a peanut butter brand.
+13. **Vaanature & Woooys.in (D2C E-Commerce · 2023)**: Brand identity, logo, and e-commerce storefront for Vaanature, and e-commerce shopping interface design for Woooys.in.
+14. **Evam Sideways & SilverCord Furniture (Training & Furniture · 2023)**: Embedded design retainers covering branding, graphic design, social media creatives, and website design.
+
+---
+
+## 6. Verified Client Testimonials
+
+- **Conroy Brown, Intuitive Neurons**: "Bizzzup took our AI note editor from concept to a working product, with visible progress every single week. They build fast, and they build properly."
+- **Rahul, CEO, Cogniverse**: "They delivered our healthcare voice assistant production-ready — consultations, scheduling, prescriptions. It works, and it shipped on time."
+- **Management team, Priya Natural Care**: "All four branches now run on one system — billing, stock, appointments, staff. What took us hours every day now takes minutes."
+
+---
+
+## 7. Engagement Models, Pricing & Contractual Guarantees
+
+| Model | Fixed Price (INR / Approx. USD) | Timeline | Scope Highlights |
+| --- | --- | --- | --- |
+| **Launch Sprint** | ₹60–80k (~$900) | 10 days | Landing page with waitlist, analytics wired from day one, 1 working AI feature demo |
+| **Core MVP** (Most Popular) | ₹2.5–4L (~$3–5k) | 45 days | Web & mobile apps, auth, payments, cloud deployment, 1–2 AI features, weekly Friday demos |
+| **Growth Retainer** | ₹30–50k/mo (~$450/mo) | Ongoing | Post-launch iterations, new features, fixes, monitoring, priority response, month-to-month |
+
+### Standard Client Guarantees
+- Fixed price agreed upfront after a 45-minute 1-on-1 discovery call and two-page proposal (no hourly billing).
+- Working software demo every Friday (no black-box delivery).
+- 100% client ownership of code, designs, cloud accounts, and intellectual property.
+- Zero vendor lock-in; complete documentation and handover.
+
+---
+
+## 8. Frequently Asked Questions (Direct Answers)
+
+**Q: What does Bizzzup AI Labs build?**
+A: Bizzzup AI Labs is a product design and AI engineering studio based in Chennai, India. We design and ship production AI systems—including multi-agent workflows, voice AI assistants, RAG document intelligence platforms, and custom ML models—alongside full-stack web and mobile MVPs, POS/CRM operations software, UX consulting, and brand systems.
+
+**Q: How long has Bizzzup been operating, and which industries do you serve?**
+A: We have delivered client work continuously since 2021 for more than 35 brands and engineering teams across four core industries: healthcare (Cogniverse, Priya Natural Care), edtech (Digival, Heydu, Evam Sideways), e-commerce and D2C (MERIDIAN in Saudi Arabia, Vaanature, Woooys.in), and manufacturing and B2B software (VSOLV, SLM Containers, Multi Techtools, Bidchemz).
+
+**Q: How does Bizzzup's 45-day Core MVP work, and what are your engagement prices?**
+A: We offer three fixed-scope models agreed upfront after a 45-minute 1-on-1 discovery call: Launch Sprint (₹60–80k / ~$900 in 10 days), Core MVP (₹2.5–4L / ~$3–5k in 45 days covering discovery, architecture, UX, full-stack web/mobile engineering, 1–2 AI features, QA, and launch), and Growth Retainer (₹30–50k/mo / ~$450/mo month-to-month). Every build includes a working demo every Friday.
+
+**Q: Who owns the source code, designs, and intellectual property?**
+A: Clients own 100% of the source code, design files, cloud accounts, models, and intellectual property from day one. We work on fixed-scope agreements with no hourly billing and no lock-in.
+
+**Q: What AI frameworks, LLMs, and engineering stack do you use in production?**
+A: Google ADK, CrewAI, LangChain, and Model Context Protocol (MCP) for multi-agent orchestration; Google Gemini, Mistral, Perplexity, VAPI, Deepgram, Groq Whisper, and ElevenLabs for voice, OCR, and language pipelines; Next.js, React, NestJS, Python Flask, PostgreSQL, MongoDB Atlas, OpenSearch, Redis, BullMQ, Docker, and Google Cloud Run for application infrastructure.
+
+**Q: Does Bizzzup work with international teams outside India?**
+A: Yes. From our studio in Chennai, India, we deliver for clients across India, Singapore, Saudi Arabia, and Europe—including Intuitive Neurons (Germany), MERIDIAN (Saudi Arabia), and Evvo Technologies (Singapore).
+
+**Q: Can we hire Bizzzup for product UX, heuristic audits, or branding without an AI build?**
+A: Yes. Our practice began in 2021 with product UX consulting, heuristic evaluations, websites, SEO, and brand identity. Many clients start with UX or a Launch Sprint and expand into custom software or AI automation once workflows are validated.
+
+**Q: How do we start a project with Bizzzup AI Labs?**
+A: Schedule a 45-minute 1-on-1 discovery call at https://calendly.com/uxd-suhail/discussion-45mins, send a brief at https://bizzzup.com/#contact, email hello@bizzzup.com, or call/WhatsApp +91 9003 020 030. After the call, we send a two-page fixed-scope proposal.
+
+---
+
+## 9. From the Lab — Recent Engineering Notes (2026)
+
+1. **Designing Websites for LLM Search: SEO, AEO, GEO, and llms.txt in Practice** (Dec 18, 2026 · AEO & GEO)
+2. **Low-Latency Voice AI in Healthcare: Routing, Live Transcription, and Guardrails** (Nov 26, 2026 · Voice AI)
+3. **From Single Prompts to Multi-Agent Crews: Routing, Retries, and Failure Modes** (Oct 14, 2026 · Agentic AI)
+4. **Building Lean Agent Platforms with Google ADK + Model Context Protocol (MCP)** (Aug 22, 2026 · MCP & Tooling)
+5. **Department-Aware RAG: Scoped Retrieval, Inline Citations, and Access Boundaries** (Jun 19, 2026 · Enterprise RAG)
+6. **AI-Native D2C Operations: Connecting Discovery, Design, and Multi-Branch Fulfilment** (Apr 10, 2026 · AI Commerce)

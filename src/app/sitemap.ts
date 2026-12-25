@@ -3,12 +3,38 @@ import type { MetadataRoute } from "next";
 const SITE_URL = "https://bizzzup.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date("2026-12-25");
+
   return [
     {
       url: SITE_URL,
-      lastModified: new Date("2026-03-20"),
+      lastModified,
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${SITE_URL}/profile/bizzzup-company-profile-2026.pdf`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/profile/bizzzup-labs-growth-deck.pdf`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/llms.txt`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/llms-full.txt`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
   ];
 }

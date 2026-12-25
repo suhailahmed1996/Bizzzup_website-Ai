@@ -1,50 +1,61 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  useReplay,
-  containerVariants,
-  fadeUpVariants,
-  scaleLineVariants,
-  EXPO_OUT,
-} from "@/lib/animations";
-import ParallaxLayer from "@/components/ui/ParallaxLayer";
+import { EXPO_OUT } from "@/lib/animations";
+import { DISCOVERY_CALL_URL } from "@/lib/links";
 
-const rotatingWords = ["real", "bold", "next", "great"];
+const ROTATING_WORDS = ["real", "scalable", "bold", "intelligent"];
 
 const OFFICE_ADDRESS =
   "105, ECR Road, Panaiyur, Chennai 600119, Tamil Nadu, India";
 
-/* CSS-transition rotating word (immune to parent motion context) */
-function RotatingContactWord({ words, index }: { words: string[]; index: number }) {
+function RotatingContactWord() {
+  const prefersReduced = useReducedMotion();
+  const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
-  const [displayIndex, setDisplayIndex] = useState(index);
 
   useEffect(() => {
-    if (index === displayIndex) return;
-    setVisible(false);
-    const timer = setTimeout(() => {
-      setDisplayIndex(index);
-      setVisible(true);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [index, displayIndex]);
+    if (prefersReduced) return;
+    const id = setInterval(() => {
+      setVisible(false);
+      setTimeout(() => {
+        setIndex((i) => (i + 1) % ROTATING_WORDS.length);
+        setVisible(true);
+      }, 260);
+    }, 2400);
+    return () => clearInterval(id);
+  }, [prefersReduced]);
 
   return (
     <span
-      className="font-[800] gradient-text transition-opacity duration-300 ease-out"
+      className="font-bold gradient-text transition-opacity duration-300 ease-out"
       style={{ opacity: visible ? 1 : 0 }}
     >
-      {words[displayIndex]}
+      {ROTATING_WORDS[index]}
     </span>
   );
 }
 
-const contactItems = [
+const CONTACT_ITEMS = [
   {
+    featured: true,
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+      </svg>
+    ),
+    label: "1-on-1 Discovery Call · 45 Min",
+    value: "Schedule directly on Calendly ↗",
+    href: DISCOVERY_CALL_URL,
+  },
+  {
+    featured: false,
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="2" />
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
       </svg>
@@ -54,43 +65,33 @@ const contactItems = [
     href: "mailto:hello@bizzzup.com",
   },
   {
+    featured: false,
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
       </svg>
     ),
-    label: "Phone",
+    label: "Phone / WhatsApp",
     value: "+91 9003 020 030",
     href: "tel:+919003020030",
   },
   {
+    featured: false,
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
         <circle cx="12" cy="10" r="3" />
       </svg>
     ),
-    label: "Office",
+    label: "Studio Office",
     value: OFFICE_ADDRESS,
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE_ADDRESS)}`,
   },
 ] as const;
 
-const formFieldVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: EXPO_OUT },
-  },
-};
-
 type FormStatus = "idle" | "loading" | "success" | "error";
 
 export default function Contact() {
-  const ref = useRef<HTMLElement>(null);
-  const [isInView, replayKey] = useReplay(ref, { margin: "-80px" });
-  const [wordIndex, setWordIndex] = useState(0);
   const prefersReduced = useReducedMotion();
 
   const [name, setName] = useState("");
@@ -103,7 +104,7 @@ export default function Contact() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setErrorMsg("Please fill in your name, email, and message.");
+      setErrorMsg("Please fill in your name, email, and project brief.");
       setStatus("error");
       return;
     }
@@ -120,335 +121,208 @@ export default function Contact() {
         throw new Error(data.error || "Failed to send message.");
       }
       setStatus("success");
-      setName(""); setEmail(""); setSubject(""); setMessage("");
+      setName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
     }
   }
 
-  useEffect(() => {
-    if (prefersReduced) return;
-    const timer = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % rotatingWords.length);
-    }, 2200);
-    return () => clearInterval(timer);
-  }, [prefersReduced]);
-
   return (
     <section
-      ref={ref}
       id="contact"
-      className="relative py-10 sm:py-12 lg:py-14 bg-bg-deep overflow-hidden"
+      className="relative bg-bg-deep py-16 sm:py-22 lg:py-28 overflow-hidden"
     >
-      {/* Background radial accents — parallax drift */}
-      <ParallaxLayer
-        scrollTargetRef={ref}
-        range={22}
-        invert
-        className="pointer-events-none absolute inset-0"
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `radial-gradient(ellipse at 20% 50%, var(--color-accent-glow) 0%, transparent 60%),
-                       radial-gradient(ellipse at 80% 50%, var(--color-accent-glow) 0%, transparent 60%)`,
-          }}
-        />
-      </ParallaxLayer>
-
-      <ParallaxLayer
-        scrollTargetRef={ref}
-        range={38}
-        className="pointer-events-none absolute -top-[5%] -left-[5%] w-[500px] h-[500px] rounded-full opacity-[0.04]"
-      >
-        <div
-          className="h-full w-full rounded-full"
-          style={{
-            background: "radial-gradient(circle, var(--color-accent-1), transparent 70%)",
-          }}
-        />
-      </ParallaxLayer>
-      <ParallaxLayer
-        scrollTargetRef={ref}
-        range={48}
-        invert
-        className="pointer-events-none absolute -bottom-[5%] -right-[8%] w-[600px] h-[600px] rounded-full opacity-[0.04]"
-      >
-        <div
-          className="h-full w-full rounded-full"
-          style={{
-            background: "radial-gradient(circle, var(--color-accent-3), transparent 70%)",
-          }}
-        />
-      </ParallaxLayer>
-
-      <motion.div
-        key={replayKey}
-        className="relative z-10 mx-auto max-w-[1400px] px-6 lg:px-10"
-        variants={prefersReduced ? undefined : containerVariants}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-      >
-        {/* Two-column grid — responsive */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          {/* Left — Heading + Contact Info */}
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left Column */}
           <motion.div
-            variants={
-              prefersReduced
-                ? undefined
-                : {
-                    hidden: {},
-                    visible: {
-                      transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-                    },
-                  }
-            }
-            className="flex flex-col gap-8"
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
+            transition={{ duration: 0.35, ease: EXPO_OUT }}
+            className="lg:col-span-5 flex flex-col gap-7"
           >
-            {/* Section heading — inside left column */}
-            <div className="mb-2">
-              <motion.div
-                variants={prefersReduced ? undefined : fadeUpVariants}
-                className="flex items-center gap-3 mb-6"
-              >
-                <motion.span
-                  variants={prefersReduced ? undefined : scaleLineVariants}
-                  className="block h-px w-[30px] bg-accent-1"
-                />
-                <span className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.14em] text-accent-1">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="block h-px w-6 bg-accent-1" />
+                <span className="font-mono text-[0.74rem] font-medium uppercase tracking-[0.14em] text-accent-1">
                   Get in Touch
                 </span>
-              </motion.div>
+              </div>
 
-              <motion.h2
-                variants={prefersReduced ? undefined : fadeUpVariants}
-                className="font-display font-[800] leading-[1.15] text-text-primary"
-                style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)" }}
+              <h2
+                className="font-display font-bold leading-[1.08] tracking-[-0.028em] text-text-primary mb-4"
+                style={{ fontSize: "clamp(2rem, 4.4vw, 3.3rem)" }}
               >
-                Let&apos;s build{" "}
-                <span className="whitespace-nowrap">
-                  <span className="gradient-text italic">something</span>{" "}
-                  <RotatingContactWord words={rotatingWords} index={wordIndex} />
-                </span>
-              </motion.h2>
+                Let&apos;s build something{" "}
+                <RotatingContactWord />.
+              </h2>
+
+              <p className="text-[1rem] leading-relaxed text-text-secondary">
+                Book a 45-minute 1-on-1 discovery call directly on Calendly, or
+                share your brief below and we&apos;ll reply with clear options.
+              </p>
             </div>
 
-            {contactItems.map((item, i) => {
-              const external = item.href.startsWith("http");
-              const aria =
-                item.label === "Email"
-                  ? `Send email to ${item.value}`
-                  : item.label === "Phone"
-                    ? `Call ${item.value}`
-                    : `Open ${item.label} in Google Maps: ${item.value}`;
-              return (
-                <motion.div
-                  key={i}
-                  variants={prefersReduced ? undefined : fadeUpVariants}
-                >
+            <div className="space-y-3">
+              {CONTACT_ITEMS.map((item) => {
+                const external = item.href.startsWith("http");
+                return (
                   <a
+                    key={item.label}
                     href={item.href}
-                    {...(external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    aria-label={aria}
-                    className="group -mx-2 flex items-start gap-5 rounded-xl border border-transparent p-2 transition-all duration-300 hover:border-border hover:bg-bg-card/55 hover:shadow-[0_4px_24px_color-mix(in_srgb,var(--color-text-primary)_4%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/40 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-deep"
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className={`group flex items-start gap-4 rounded-2xl border p-4 transition-all duration-200 ${
+                      item.featured
+                        ? "border-accent-1/40 bg-gradient-to-r from-accent-1/[0.12] to-[#0c111d] hover:border-accent-1/70"
+                        : "border-white/10 bg-[#0c111d] hover:border-accent-1/35 hover:bg-[#111829]"
+                    }`}
                   >
-                    <div className="clip-corner-sm flex h-12 w-12 shrink-0 items-center justify-center border border-border-accent bg-bg-surface text-accent-1 transition-colors duration-300 group-hover:border-accent-1/45 group-hover:bg-accent-glow">
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+                        item.featured
+                          ? "border-accent-1/45 bg-[#0071e3] text-white"
+                          : "border-accent-1/25 bg-accent-1/10 text-accent-1 group-hover:bg-[#0071e3] group-hover:text-white"
+                      }`}
+                    >
                       {item.icon}
                     </div>
-                    <div className="min-w-0 flex-1 pt-0.5">
-                      <span className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-text-muted block mb-1">
+                    <div className="min-w-0">
+                      <span
+                        className={`font-mono text-[0.68rem] uppercase tracking-[0.12em] block mb-0.5 ${
+                          item.featured ? "text-accent-1" : "text-text-muted"
+                        }`}
+                      >
                         {item.label}
                       </span>
-                      <span className="text-text-primary text-[1rem] leading-relaxed transition-colors duration-300 group-hover:text-accent-1 underline-offset-[0.2em] decoration-accent-1/30 group-hover:underline">
+                      <span className="text-[0.94rem] font-medium text-text-primary group-hover:text-accent-1 transition-colors break-words">
                         {item.value}
                       </span>
                     </div>
                   </a>
-                </motion.div>
-              );
-            })}
+                );
+              })}
+            </div>
 
-            {/* Additional trust signal */}
-            <motion.div
-              variants={prefersReduced ? undefined : fadeUpVariants}
-              className="mt-4 flex items-center gap-3 border-t border-border pt-6"
-            >
-              <span className="flex h-2 w-2">
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-2" />
-              </span>
-              <span className="font-mono text-[0.72rem] text-text-muted">
+            <div className="flex items-center gap-2.5 pt-1">
+              <span className="h-2 w-2 rounded-full bg-accent-2 shrink-0" />
+              <span className="font-mono text-[0.74rem] text-text-secondary">
                 Typically respond within 24 hours
               </span>
-            </motion.div>
+            </div>
           </motion.div>
 
-          {/* Right — Contact Form */}
-          <motion.form
-            variants={
-              prefersReduced
-                ? undefined
-                : {
-                    hidden: {},
-                    visible: {
-                      transition: { staggerChildren: 0.08, delayChildren: 0.15 },
-                    },
-                  }
-            }
-            onSubmit={handleSubmit}
-            className="flex flex-col gap-4"
+          {/* Right Column: Contact Form Card */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
+            transition={{ duration: 0.35, delay: 0.05, ease: EXPO_OUT }}
+            className="lg:col-span-7 apple-card rounded-[26px] sm:rounded-[28px] p-5 sm:p-8 lg:p-9"
           >
-            {/* Name + Email row */}
-            <motion.div
-              variants={prefersReduced ? undefined : formFieldVariants}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-            >
-              <label className="sr-only" htmlFor="contact-name">Name</label>
-              <input
-                id="contact-name"
-                type="text"
-                placeholder="Name"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                disabled={status === "loading" || status === "success"}
-                className="contact-input w-full clip-corner-md px-4 py-4 bg-bg-card border border-border text-text-primary text-[1rem] outline-none transition-all duration-300 focus:border-border-accent focus:shadow-[0_0_0_3px_var(--color-accent-glow)] disabled:opacity-60"
-              />
-              <label className="sr-only" htmlFor="contact-email">Email</label>
-              <input
-                id="contact-email"
-                type="email"
-                placeholder="Email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={status === "loading" || status === "success"}
-                className="contact-input w-full clip-corner-md px-4 py-4 bg-bg-card border border-border text-text-primary text-[1rem] outline-none transition-all duration-300 focus:border-border-accent focus:shadow-[0_0_0_3px_var(--color-accent-glow)] disabled:opacity-60"
-              />
-            </motion.div>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-text-muted mb-2" htmlFor="contact-name">
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    placeholder="Your name"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    disabled={status === "loading" || status === "success"}
+                    className="w-full rounded-xl border border-white/12 bg-[#060911] px-4 py-3.5 text-[16px] sm:text-[0.96rem] text-text-primary placeholder:text-text-muted outline-none transition-all focus:border-accent-1 focus:ring-2 focus:ring-accent-1/25 disabled:opacity-60"
+                  />
+                </div>
+                <div>
+                  <label className="block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-text-muted mb-2" htmlFor="contact-email">
+                    Work Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    placeholder="you@company.com"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    disabled={status === "loading" || status === "success"}
+                    className="w-full rounded-xl border border-white/12 bg-[#060911] px-4 py-3.5 text-[16px] sm:text-[0.96rem] text-text-primary placeholder:text-text-muted outline-none transition-all focus:border-accent-1 focus:ring-2 focus:ring-accent-1/25 disabled:opacity-60"
+                  />
+                </div>
+              </div>
 
-            {/* Subject */}
-            <motion.div variants={prefersReduced ? undefined : formFieldVariants}>
-              <label className="sr-only" htmlFor="contact-subject">Subject</label>
-              <input
-                id="contact-subject"
-                type="text"
-                placeholder="Subject"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                disabled={status === "loading" || status === "success"}
-                className="contact-input w-full clip-corner-md px-4 py-4 bg-bg-card border border-border text-text-primary text-[1rem] outline-none transition-all duration-300 focus:border-border-accent focus:shadow-[0_0_0_3px_var(--color-accent-glow)] disabled:opacity-60"
-              />
-            </motion.div>
+              <div>
+                <label className="block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-text-muted mb-2" htmlFor="contact-subject">
+                  Project Focus
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  placeholder="AI Agents, Voice/RAG, Custom MVP, UX..."
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  disabled={status === "loading" || status === "success"}
+                  className="w-full rounded-xl border border-white/12 bg-[#060911] px-4 py-3.5 text-[16px] sm:text-[0.96rem] text-text-primary placeholder:text-text-muted outline-none transition-all focus:border-accent-1 focus:ring-2 focus:ring-accent-1/25 disabled:opacity-60"
+                />
+              </div>
 
-            {/* Textarea */}
-            <motion.div variants={prefersReduced ? undefined : formFieldVariants}>
-              <label className="sr-only" htmlFor="contact-message">Message</label>
-              <textarea
-                id="contact-message"
-                placeholder="Tell us about your project..."
-                rows={6}
-                required
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                disabled={status === "loading" || status === "success"}
-                className="contact-input w-full clip-corner-md px-4 py-3.5 bg-bg-card border border-border text-text-primary text-[1rem] outline-none transition-all duration-300 resize-y min-h-[140px] focus:border-border-accent focus:shadow-[0_0_0_3px_var(--color-accent-glow)] disabled:opacity-60"
-              />
-            </motion.div>
+              <div>
+                <label className="block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-text-muted mb-2" htmlFor="contact-message">
+                  Project Brief
+                </label>
+                <textarea
+                  id="contact-message"
+                  placeholder="Tell us about your goals, timeline, and current bottlenecks..."
+                  rows={5}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  disabled={status === "loading" || status === "success"}
+                  className="w-full rounded-xl border border-white/12 bg-[#060911] px-4 py-3.5 text-[16px] sm:text-[0.96rem] text-text-primary placeholder:text-text-muted outline-none transition-all resize-y min-h-[130px] focus:border-accent-1 focus:ring-2 focus:ring-accent-1/25 disabled:opacity-60"
+                />
+              </div>
 
-            {/* Success message */}
-            {status === "success" && (
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-3 px-4 py-3 bg-accent-glow border border-border-accent clip-corner-md"
-              >
-                <span className="flex h-2 w-2 shrink-0">
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-2" />
-                </span>
-                <span className="font-mono text-[0.8rem] text-text-primary">
-                  Message sent! We&apos;ll get back to you within 24 hours.
-                </span>
-              </motion.div>
-            )}
+              {status === "success" && (
+                <div className="flex items-center gap-3 rounded-xl border border-accent-2/30 bg-accent-2/10 px-4 py-3">
+                  <span className="h-2 w-2 rounded-full bg-accent-2 shrink-0" />
+                  <span className="font-mono text-[0.8rem] text-text-primary">
+                    Message sent! We&apos;ll get back to you within 24 hours.
+                  </span>
+                </div>
+              )}
 
-            {/* Error message */}
-            {status === "error" && errorMsg && (
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="px-4 py-3 border border-border clip-corner-md"
-              >
-                <span className="font-mono text-[0.8rem] text-text-secondary">
-                  {errorMsg}
-                </span>
-              </motion.div>
-            )}
+              {status === "error" && errorMsg && (
+                <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3">
+                  <span className="font-mono text-[0.8rem] text-red-200">
+                    {errorMsg}
+                  </span>
+                </div>
+              )}
 
-            {/* Submit — no animation wrapper so it's always visible */}
-            <div>
-              <motion.button
+              <button
                 type="submit"
                 disabled={status === "loading" || status === "success"}
-                whileHover={prefersReduced || status !== "idle" ? {} : { scale: 1.015 }}
-                whileTap={prefersReduced || status !== "idle" ? {} : { scale: 0.985 }}
-                className="clip-corner-md relative w-full overflow-hidden flex items-center justify-center gap-3 px-8 py-4 !bg-accent-1 !text-white font-display text-[1rem] font-bold uppercase tracking-[0.06em] transition-all duration-300 hover:shadow-[0_10px_40px_var(--color-accent-glow)] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="mt-2 inline-flex w-full items-center justify-center gap-2.5 rounded-full tech-btn-primary px-8 py-3.5 text-[0.96rem] font-medium text-white transition-all duration-200 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {/* Spinner when loading */}
-                {status === "loading" && (
-                  <svg className="animate-spin h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-                  </svg>
-                )}
-                {/* Checkmark when sent */}
-                {status === "success" && (
-                  <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                )}
-                {/* Arrow icon when idle */}
-                {status === "idle" && (
-                  <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13" />
-                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                  </svg>
-                )}
                 <span>
-                  {status === "loading" ? "Sending…" : status === "success" ? "Message Sent!" : "Send Message"}
+                  {status === "loading"
+                    ? "Sending…"
+                    : status === "success"
+                      ? "Message Sent"
+                      : "Send Message"}
                 </span>
-                {/* Shimmer overlay */}
-                {!prefersReduced && (
-                  <span
-                    className="absolute inset-0 pointer-events-none"
-                    style={{
-                      background:
-                        "linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--color-bg-card) 20%, transparent) 50%, transparent 70%)",
-                      transform: "translateX(-100%)",
-                      transition: "transform 0.6s ease",
-                    }}
-                  />
-                )}
-              </motion.button>
-            </div>
-          </motion.form>
+              </button>
+            </form>
+          </motion.div>
         </div>
-      </motion.div>
-
-      {/* Shimmer on hover */}
-      <style>{`
-        .clip-corner-md:hover + .absolute,
-        button:hover > span[class*="absolute"] {
-          transform: translateX(100%) !important;
-        }
-        @media (max-width: 640px) {
-          .contact-input {
-            font-size: 16px !important;
-          }
-        }
-      `}</style>
+      </div>
     </section>
   );
 }

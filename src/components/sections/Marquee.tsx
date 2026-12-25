@@ -3,7 +3,6 @@
 import React, { useRef, useState, useCallback } from "react";
 import {
   motion,
-  useInView,
   useReducedMotion,
   useMotionValue,
   useSpring,
@@ -12,38 +11,22 @@ import { EXPO_OUT } from "@/lib/animations";
 
 const ITEMS = [
   "Multi-Agent Systems",
-  "CrewAI Workflows",
-  "AI Chatbots & Assistants",
-  "RAG Platforms",
-  "ComfyUI Pipelines",
-  "Voice AI",
-  "Data Preprocessing AI",
-  "AI Brand Creatives",
+  "Voice & RAG Platforms",
+  "D2C AI Commerce",
+  "Product & UX Architecture",
+  "Brand Identity & Packaging",
+  "Full-Stack MVPs",
+  "Workflow Automation",
+  "SEO, AEO & GEO Growth",
 ];
 
 const DRAG_THRESHOLD = 14;
 const DRAG_SENSITIVITY = 0.62;
 
-function Diamond({ index }: { index: number }) {
-  const prefersReduced = useReducedMotion();
-
-  const clip = "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)";
-
+function Diamond() {
   return (
-    <motion.span
-      className="mx-5 sm:mx-7 inline-block h-[9px] w-[9px] sm:h-[11px] sm:w-[11px] shrink-0 bg-linear-to-br from-accent-1 to-accent-2 shadow-[0_0_16px_color-mix(in_srgb,var(--color-accent-1)_38%,transparent)]"
-      style={{ clipPath: clip }}
-      animate={
-        !prefersReduced
-          ? { scale: [1, 1.12, 1], opacity: [0.6, 1, 0.6] }
-          : { opacity: 0.88 }
-      }
-      transition={{
-        duration: 2.8,
-        repeat: prefersReduced ? 0 : Infinity,
-        delay: index * 0.28,
-        ease: "easeInOut",
-      }}
+    <span
+      className="mx-6 sm:mx-8 inline-block h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-accent-1/75"
       aria-hidden="true"
     />
   );
@@ -56,42 +39,24 @@ function MarqueeTrack({
   offset: number;
   reduced: boolean;
 }) {
-  const springHover = {
-    type: "spring" as const,
-    stiffness: 420,
-    damping: 26,
-  };
-
   return (
     <>
       {ITEMS.map((item, i) => (
         <motion.span
           key={`${offset}-${i}`}
           className="marquee-item flex items-center whitespace-nowrap"
-          style={{ transformOrigin: "50% 50%" }}
           whileHover={
             reduced
               ? undefined
-              : {
-                  scale: 1.07,
-                  transition: springHover,
-                }
-          }
-          whileTap={
-            reduced
-              ? undefined
-              : {
-                  scale: 0.93,
-                  transition: { duration: 0.12, ease: EXPO_OUT },
-                }
+              : { scale: 1.04, transition: { duration: 0.2, ease: EXPO_OUT } }
           }
         >
-          <Diamond index={offset + i} />
+          <Diamond />
           <span className="relative inline-flex flex-col items-stretch">
             <span className="marquee-label relative z-1">{item}</span>
             <span
-              className="marquee-label-line pointer-events-none -mt-0.5 h-px scale-x-0 bg-linear-to-r from-transparent via-accent-1/55 to-transparent"
-              aria-hidden
+              className="marquee-label-line pointer-events-none -mt-0.5 h-px scale-x-0 bg-gradient-to-r from-transparent via-accent-1/60 to-transparent"
+              aria-hidden="true"
             />
           </span>
         </motion.span>
@@ -101,10 +66,7 @@ function MarqueeTrack({
 }
 
 export default function Marquee() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: false, margin: "-40px" });
   const prefersReduced = useReducedMotion();
-
   const dragX = useMotionValue(0);
   const smoothX = useSpring(dragX, {
     stiffness: 260,
@@ -164,16 +126,8 @@ export default function Marquee() {
     dragX.set(d.originX + dx * DRAG_SENSITIVITY);
   };
 
-  const onPointerUp = (e: React.PointerEvent) => {
-    endDrag(e);
-  };
-
-  const onPointerCancel = (e: React.PointerEvent) => {
-    endDrag(e);
-  };
-
   const wrapperClass = [
-    "marquee-wrapper relative z-[1] flex w-full items-center py-7 sm:py-9",
+    "marquee-wrapper relative z-[1] flex w-full items-center py-6 sm:py-7",
     !prefersReduced && "is-grabbable",
     isDragging && "is-dragging",
   ]
@@ -181,47 +135,25 @@ export default function Marquee() {
     .join(" ");
 
   return (
-    <motion.section
-      ref={sectionRef}
-      aria-label="Capabilities we build. Hover to pause. Drag horizontally to nudge the strip."
-      className="relative overflow-hidden border-t border-b border-border/90 bg-bg-surface"
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-      transition={
-        !prefersReduced
-          ? { duration: 0.6, ease: "easeOut" }
-          : { duration: 0 }
-      }
+    <section
+      aria-label="Core studio capabilities"
+      className="relative overflow-hidden border-y border-white/10 bg-bg-surface"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-100"
-        style={{
-          background:
-            "linear-gradient(180deg, color-mix(in srgb, var(--color-accent-1) 5%, transparent) 0%, transparent 42%, transparent 58%, color-mix(in srgb, var(--color-accent-2) 4%, transparent) 100%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-border-accent to-transparent opacity-80"
-        aria-hidden
-      />
-
       <div
         className={wrapperClass}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerCancel}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
         onPointerLeave={(e) => {
-          if (dragRef.current?.pointerId === e.pointerId) {
-            endDrag(e);
-          }
+          if (dragRef.current?.pointerId === e.pointerId) endDrag(e);
         }}
       >
         <motion.div className="flex" style={{ x: prefersReduced ? 0 : smoothX }}>
           <div
             className="marquee-track flex items-center will-change-transform"
             style={{
-              animation: `marquee-scroll ${prefersReduced ? 200 : 95}s linear infinite`,
+              animation: `marquee-scroll ${prefersReduced ? 200 : 80}s linear infinite`,
             }}
           >
             <MarqueeTrack offset={0} reduced={!!prefersReduced} />
@@ -229,6 +161,6 @@ export default function Marquee() {
           </div>
         </motion.div>
       </div>
-    </motion.section>
+    </section>
   );
 }

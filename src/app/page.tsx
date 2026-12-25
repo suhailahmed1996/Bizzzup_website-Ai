@@ -1,14 +1,18 @@
 import Navigation from "@/components/sections/Navigation";
 import Hero from "@/components/sections/Hero";
+import TrackRecord from "@/components/sections/TrackRecord";
 import Marquee from "@/components/sections/Marquee";
-
 import Testimonials from "@/components/sections/Testimonials";
-import CTA from "@/components/sections/CTA";
 import Solutions from "@/components/sections/Solutions";
 import Showcase from "@/components/sections/Showcase";
+import CompanyProfile from "@/components/sections/CompanyProfile";
 import Projects from "@/components/sections/Projects";
+import CaseStudies from "@/components/sections/CaseStudies";
+import Engagements from "@/components/sections/Engagements";
 import Team from "@/components/sections/Team";
 import Blog from "@/components/sections/Blog";
+import FAQ from "@/components/sections/FAQ";
+import CTA from "@/components/sections/CTA";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 
@@ -17,43 +21,34 @@ export default function Home() {
     <>
       <Navigation />
       <main>
-        {/* 1. Hero — bg-deep */}
         <Hero />
-
-        {/* Marquee — capabilities ticker */}
         <Marquee />
-
-        {/* 2. Testimonials — bg-surface */}
+        <TrackRecord />
+        <div className="section-divider" />
         <Testimonials />
         <div className="section-divider" />
-
-        {/* 3. Solutions (layered carousel) — bg-deep */}
-        <Solutions />
-        <div className="section-divider" />
-
-        {/* 4. Showcase + Stats (merged) — bg-deep */}
-        <Showcase />
-        <div className="section-divider" />
-
-        {/* 5. Projects — bg-surface */}
         <Projects />
         <div className="section-divider" />
-
-        {/* 6. Team — bg-deep */}
+        <CaseStudies />
+        <div className="section-divider" />
+        <Solutions />
+        <div className="section-divider" />
+        <Showcase />
+        <div className="section-divider" />
+        <CompanyProfile />
+        <div className="section-divider" />
+        <Engagements />
+        <div className="section-divider" />
         <Team />
         <div className="section-divider" />
-
-        {/* 6. Blog — bg-surface */}
         <Blog />
-
-        {/* 7. CTA — bg-surface */}
+        <div className="section-divider" />
+        <FAQ />
+        <div className="section-divider" />
         <CTA />
-
-        {/* 8. Contact — bg-deep */}
+        <div className="section-divider" />
         <Contact />
       </main>
-
-      {/* Footer — bg-surface */}
       <Footer />
     </>
   );

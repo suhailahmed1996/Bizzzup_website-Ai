@@ -1,8 +1,6 @@
-/** Shared animation easings, variants, and hooks */
+/** Shared animation easings and variants */
 
 import type { Variants } from "framer-motion";
-import { useInView } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
 
 export const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -40,26 +38,3 @@ export const scaleLineVariants: Variants = {
     transition: { duration: 0.45, ease: EXPO_OUT },
   },
 };
-
-/**
- * Returns [isInView, replayKey].
- * replayKey increments each time the element re-enters the viewport,
- * allowing animations to replay by using it as a `key` prop.
- */
-export function useReplay(
-  ref: React.RefObject<Element | null>,
-  options?: { margin?: string }
-): [boolean, number] {
-  const isInView = useInView(ref, { once: false, margin: options?.margin as never });
-  const [key, setKey] = useState(0);
-  const prevInView = useRef(false);
-
-  useEffect(() => {
-    if (isInView && !prevInView.current) {
-      setKey((k) => k + 1);
-    }
-    prevInView.current = isInView;
-  }, [isInView]);
-
-  return [isInView, key];
-}
